@@ -1,0 +1,3951 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProVetCare - Sistema de Gestión Veterinaria</title>
+    <style>
+        :root {
+            --primary: #1e90ff;
+            --secondary: #20b2aa;
+            --light: #e0f7fa;
+            --dark: #006064;
+            --accent: #00ced1;
+            --text: #333;
+            --white: #fff;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --error: #ff6b6b;
+            --success: #51cf66;
+            --warning: #ffd43b;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 20px 0;
+            box-shadow: 0 4px 6px var(--shadow);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .login-btn, .logout-btn, .register-btn {
+            background-color: var(--white);
+            color: var(--primary);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .login-btn:hover, .logout-btn:hover, .register-btn:hover {
+            background-color: var(--light);
+        }
+        
+        .tabs {
+            display: flex;
+            background-color: var(--white);
+            border-radius: 8px 8px 0 0;
+            overflow: hidden;
+            box-shadow: 0 2px 5px var(--shadow);
+        }
+        
+        .tab {
+            padding: 15px 20px;
+            cursor: pointer;
+            background-color: var(--white);
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab.active {
+            background-color: var(--light);
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .tab:hover:not(.active) {
+            background-color: #f0f8ff;
+        }
+        
+        .tab-content {
+            display: none;
+            background-color: var(--white);
+            padding: 20px;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 2px 5px var(--shadow);
+            min-height: 500px;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .login-screen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 160px);
+            background-color: var(--light);
+        }
+        
+        .login-container, .register-container {
+            max-width: 400px;
+            width: 100%;
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px var(--shadow);
+        }
+        
+        .login-container h2, .register-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(30, 144, 255, 0.2);
+        }
+        
+        .btn {
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--dark);
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+        }
+        
+        .btn-success:hover {
+            background-color: #40c057;
+        }
+        
+        .btn-warning {
+            background-color: var(--warning);
+            color: #333;
+        }
+        
+        .btn-warning:hover {
+            background-color: #ffc107;
+        }
+        
+        .btn-danger {
+            background-color: var(--error);
+        }
+        
+        .btn-danger:hover {
+            background-color: #fa5252;
+        }
+        
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 14px;
+            margin: 2px;
+        }
+        
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .calendar-header {
+            grid-column: 1 / -1;
+            text-align: center;
+            font-weight: bold;
+            padding: 10px;
+            background-color: var(--light);
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        
+        .calendar-day-header {
+            text-align: center;
+            font-weight: bold;
+            padding: 10px;
+            background-color: var(--light);
+            border-radius: 4px;
+        }
+        
+        .calendar-day {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .calendar-day:hover {
+            background-color: var(--light);
+        }
+        
+        .calendar-day.available {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .calendar-day.full {
+            background-color: #ffebee;
+            color: #c62828;
+        }
+        
+        .calendar-day.past {
+            background-color: #f5f5f5;
+            color: #9e9e9e;
+            cursor: not-allowed;
+        }
+        
+        .calendar-day.blocked {
+            background-color: #f5f5f5;
+            color: #9e9e9e;
+            cursor: not-allowed;
+        }
+        
+        .day-number {
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .day-info {
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        
+        .pet-list, .appointment-list {
+            margin-top: 20px;
+        }
+        
+        .pet-card, .appointment-card {
+            background-color: var(--light);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px var(--shadow);
+        }
+        
+        .pet-card h3, .appointment-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .appointment-actions {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .status-programada {
+            background-color: #d0ebff;
+            color: #1971c2;
+        }
+        
+        .status-completada {
+            background-color: #d3f9d8;
+            color: #2b8a3e;
+        }
+        
+        .status-cancelada {
+            background-color: #ffe3e3;
+            color: #c92a2a;
+        }
+        
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background-color: var(--light);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 4px var(--shadow);
+        }
+        
+        .stat-card h3 {
+            font-size: 14px;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        
+        .stat-card .number {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .chart-container {
+            margin-top: 30px;
+            background-color: var(--light);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px var(--shadow);
+        }
+        
+        .chart {
+            height: 200px;
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .chart-bar {
+            flex: 1;
+            background-color: var(--primary);
+            border-radius: 4px 4px 0 0;
+            position: relative;
+        }
+        
+        .chart-bar-label {
+            position: absolute;
+            bottom: -25px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 12px;
+        }
+        
+        .billing-section {
+            margin-top: 30px;
+        }
+        
+        .service-list {
+            margin-top: 20px;
+        }
+        
+        .service-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .total {
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 15px;
+            text-align: right;
+        }
+        
+        .history-item {
+            background-color: var(--light);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px var(--shadow);
+        }
+        
+        .history-item .date {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .history-item .vet {
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .visible {
+            display: block !important;
+        }
+        
+        .admin-tabs {
+            background-color: var(--dark);
+        }
+        
+        .admin-tabs .tab.active {
+            border-bottom: 3px solid var(--accent);
+        }
+        
+        .message {
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .message.error {
+            background-color: #ffe3e3;
+            color: var(--error);
+            border: 1px solid var(--error);
+        }
+        
+        .message.success {
+            background-color: #ebfbee;
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: var(--dark);
+            font-size: 14px;
+        }
+        
+        .month-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .month-navigation button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .month-navigation button:hover {
+            background-color: var(--secondary);
+        }
+        
+        .current-month {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .filter-section {
+            background-color: var(--light);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px var(--shadow);
+        }
+        
+        .filter-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+        
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+        
+        /* Estilos para los modales */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            font-size: 24px;
+            color: var(--primary);
+            margin: 0;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+        
+        .modal-close:hover {
+            color: var(--error);
+            background-color: rgba(0, 0, 0, 0.05);
+            border-radius: 50%;
+        }
+        
+        /* Estilos específicos para dashboard de cliente */
+        .client-appointments-list {
+            margin-top: 20px;
+        }
+        
+        .client-appointments-list .appointment-card {
+            margin-bottom: 10px;
+        }
+        
+        .reminder-card {
+            background-color: var(--light);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px var(--shadow);
+        }
+        
+        .reminder-card.high {
+            background-color: #fff5f5;
+            border-left: 4px solid var(--error);
+        }
+        
+        .reminder-card.medium {
+            background-color: #fffbf0;
+            border-left: 4px solid var(--warning);
+        }
+        
+        .reminder-card.low {
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--success);
+        }
+        
+        .reminder-type {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .reminder-pet {
+            font-weight: bold;
+            color: var(--dark);
+        }
+        
+        .reminder-message {
+            margin-top: 5px;
+            color: var(--text);
+        }
+        
+        /* Estilos para mensajes de error en campos */
+        .field-error-message {
+            color: var(--error);
+            font-size: 12px;
+            margin-top: 5px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .input-error {
+            border-color: var(--error) !important;
+            box-shadow: 0 0 0 2px rgba(255, 107, 107, 0.2) !important;
+        }
+        
+        .input-success {
+            border-color: var(--success) !important;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .password-strength {
+            margin-top: 5px;
+            font-size: 12px;
+        }
+        
+        .strength-weak {
+            color: var(--error);
+        }
+        
+        .strength-medium {
+            color: var(--warning);
+        }
+        
+        .strength-strong {
+            color: var(--success);
+        }
+        
+        /* Estilos para carnet de vacunación */
+        .vaccination-card {
+            background-color: #f0f9ff;
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px var(--shadow);
+        }
+        
+        .vaccination-date {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .vaccination-type {
+            font-weight: bold;
+            color: var(--dark);
+        }
+        
+        .vaccination-status {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        
+        .status-pendiente {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-completada {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .status-vencida {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        /* Estilos para facturación */
+        .invoice-details {
+            background-color: var(--light);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px var(--shadow);
+        }
+        
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .invoice-info {
+            flex: 1;
+        }
+        
+        .invoice-client {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .invoice-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .invoice-table th, .invoice-table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .invoice-table th {
+            background-color: var(--light);
+            font-weight: bold;
+        }
+        
+        .invoice-total {
+            text-align: right;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #ddd;
+        }
+        
+        /* Estilos para el campo de animal personalizado */
+        .animal-type-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            align-items: end;
+        }
+        
+        .animal-type-group .form-group {
+            margin-bottom: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .animal-type-group {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-row {
+                flex-direction: column;
+            }
+            
+            .filter-group {
+                min-width: 100%;
+            }
+        }
+        
+        /* Notificaciones toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 1001;
+            animation: slideIn 0.3s ease;
+            max-width: 300px;
+        }
+        
+        .toast.success {
+            background-color: var(--success);
+        }
+        
+        .toast.error {
+            background-color: var(--error);
+        }
+        
+        .toast.warning {
+            background-color: var(--warning);
+            color: #333;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">ProVetCare Ecuador</div>
+            <div class="user-info">
+                <span id="user-name">Invitado</span>
+                <button id="register-btn" class="register-btn hidden">Registrarse</button>
+                <button id="login-btn" class="login-btn">Iniciar Sesión</button>
+                <button id="logout-btn" class="logout-btn hidden">Cerrar Sesión</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Pantalla de Login (siempre visible al inicio) -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-container">
+            <h2>Iniciar Sesión</h2>
+            <div id="login-message" class="message hidden"></div>
+            <div class="form-group">
+                <label for="username">Usuario</label>
+                <input type="text" id="username" placeholder="Ingrese su usuario">
+            </div>
+            <div class="form-group">
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" placeholder="Ingrese su contraseña">
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button id="submit-login" class="btn" style="flex: 1;">Iniciar Sesión</button>
+                <button id="go-to-register" class="btn btn-secondary" style="flex: 1;">Registrarse</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Registro -->
+    <div id="register-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button class="modal-close" id="close-register-modal">&times;</button>
+            <div class="modal-header">
+                <h2 class="modal-title">Registrarse</h2>
+            </div>
+            <div id="register-message" class="message hidden"></div>
+            <div class="form-group">
+                <label for="register-username">Nombre de Usuario *</label>
+                <input type="text" id="register-username" placeholder="Elija un nombre de usuario">
+                <div class="field-error-message" id="username-error"></div>
+            </div>
+            <div class="form-group">
+                <label for="register-password">Contraseña *</label>
+                <input type="password" id="register-password" placeholder="Mínimo 6 caracteres">
+                <div class="password-strength" id="password-strength"></div>
+                <div class="field-error-message" id="password-error"></div>
+            </div>
+            <div class="form-group">
+                <label for="register-confirm-password">Confirmar Contraseña *</label>
+                <input type="password" id="register-confirm-password" placeholder="Confirme su contraseña">
+                <div class="field-error-message" id="confirm-password-error"></div>
+            </div>
+            <div class="form-group">
+                <label for="register-name">Nombre Completo *</label>
+                <input type="text" id="register-name" placeholder="Su nombre completo">
+                <div class="field-error-message" id="name-error"></div>
+            </div>
+            <div class="form-group">
+                <label for="register-email">Correo Electrónico *</label>
+                <input type="email" id="register-email" placeholder="ejemplo@email.com">
+                <div class="field-error-message" id="email-error"></div>
+            </div>
+            <div class="form-group">
+                <label for="register-cedula">Número de Cédula *</label>
+                <input type="text" id="register-cedula" placeholder="10 dígitos" maxlength="10">
+                <div class="field-error-message" id="cedula-error"></div>
+            </div>
+            <div class="form-group">
+                <label for="register-address">Dirección</label>
+                <textarea id="register-address" rows="2" placeholder="Su dirección completa (opcional)"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="register-phone">Teléfono</label>
+                <input type="tel" id="register-phone" placeholder="10 dígitos (opcional)">
+                <div class="field-error-message" id="phone-error"></div>
+            </div>
+            <p style="font-size: 12px; color: #666; margin-bottom: 15px;">* Campos obligatorios</p>
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button id="submit-register" class="btn btn-success" style="flex: 1;">Registrarse</button>
+                <button id="cancel-register" class="btn btn-secondary" style="flex: 1;">Cancelar</button>
+            </div>
+            <p style="text-align: center; margin-top: 15px;">
+                ¿Ya tienes cuenta? <a href="#" id="go-to-login-from-register">Inicia sesión aquí</a>
+            </p>
+        </div>
+    </div>
+
+    <div class="container hidden" id="main-container">
+        <!-- Aquí se cargará todo el contenido después del login -->
+    </div>
+
+    <!-- Modal para facturación -->
+    <div id="invoice-modal" class="modal-overlay hidden">
+        <div class="modal-content" style="max-width: 800px;">
+            <button class="modal-close" id="close-invoice-modal">&times;</button>
+            <div class="modal-header">
+                <h2 class="modal-title">Factura Electrónica</h2>
+            </div>
+            <div id="invoice-content">
+                <!-- Contenido de la factura se generará dinámicamente -->
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button id="send-invoice-email" class="btn btn-success" style="flex: 1;">Enviar por Correo</button>
+                <button id="print-invoice" class="btn btn-secondary" style="flex: 1;">Imprimir Factura</button>
+                <button id="close-invoice" class="btn" style="flex: 1;">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>ProVetCare - Sistema de Gestión Veterinaria &copy; 2025 - Ecuador</p>
+    </footer>
+
+    <script>
+        // ============================================
+        // MEJOR SISTEMA DE ALMACENAMIENTO CON LOCALSTORAGE
+        // ============================================
+        
+        // Clase para manejar el almacenamiento como una base de datos
+        class VetDatabase {
+            constructor() {
+                this.initDatabase();
+            }
+            
+            initDatabase() {
+                // Estructura de la base de datos
+                const defaultData = {
+                    users: {
+                        'admin': {
+                            id: 'admin',
+                            username: 'admin',
+                            password: 'admin123',
+                            type: 'admin',
+                            name: 'Administrador Principal',
+                            email: 'admin@clinicavet.com',
+                            cedula: '1234567890',
+                            phone: '1234567890',
+                            address: 'Calle Principal #123',
+                            createdAt: new Date().toISOString()
+                        }
+                    },
+                    pets: [],
+                    appointments: [],
+                    medicalRecords: [],
+                    services: [],
+                    payments: [],
+                    vaccinations: [],
+                    settings: {
+                        dailyLimit: 10,
+                        specificLimits: {},
+                        blockedDays: []
+                    },
+                    metadata: {
+                        lastUpdate: new Date().toISOString(),
+                        version: '1.0.0'
+                    }
+                };
+                
+                // Inicializar si no existe
+                if (!localStorage.getItem('vetDatabase')) {
+                    localStorage.setItem('vetDatabase', JSON.stringify(defaultData));
+                }
+            }
+            
+            // Métodos para acceder a la base de datos
+            getDatabase() {
+                const db = localStorage.getItem('vetDatabase');
+                return db ? JSON.parse(db) : this.initDatabase();
+            }
+            
+            saveDatabase(data) {
+                data.metadata.lastUpdate = new Date().toISOString();
+                localStorage.setItem('vetDatabase', JSON.stringify(data));
+            }
+            
+            // CRUD para usuarios
+            getUsers() {
+                const db = this.getDatabase();
+                return db.users;
+            }
+            
+            getUser(username) {
+                const users = this.getUsers();
+                return users[username];
+            }
+            
+            saveUser(user) {
+                const db = this.getDatabase();
+                db.users[user.username] = user;
+                this.saveDatabase(db);
+            }
+            
+            // CRUD para mascotas
+            getPets() {
+                const db = this.getDatabase();
+                return db.pets;
+            }
+            
+            getPet(id) {
+                const pets = this.getPets();
+                return pets.find(pet => pet.id === id);
+            }
+            
+            savePet(pet) {
+                const db = this.getDatabase();
+                const index = db.pets.findIndex(p => p.id === pet.id);
+                if (index !== -1) {
+                    db.pets[index] = pet;
+                } else {
+                    db.pets.push(pet);
+                }
+                this.saveDatabase(db);
+            }
+            
+            deletePet(id) {
+                const db = this.getDatabase();
+                db.pets = db.pets.filter(pet => pet.id !== id);
+                this.saveDatabase(db);
+            }
+            
+            // CRUD para citas
+            getAppointments() {
+                const db = this.getDatabase();
+                return db.appointments;
+            }
+            
+            getAppointment(id) {
+                const appointments = this.getAppointments();
+                return appointments.find(apt => apt.id === id);
+            }
+            
+            saveAppointment(appointment) {
+                const db = this.getDatabase();
+                const index = db.appointments.findIndex(apt => apt.id === appointment.id);
+                if (index !== -1) {
+                    db.appointments[index] = appointment;
+                } else {
+                    db.appointments.push(appointment);
+                }
+                this.saveDatabase(db);
+            }
+            
+            deleteAppointment(id) {
+                const db = this.getDatabase();
+                db.appointments = db.appointments.filter(apt => apt.id !== id);
+                this.saveDatabase(db);
+            }
+            
+            // CRUD para registros médicos
+            getMedicalRecords() {
+                const db = this.getDatabase();
+                return db.medicalRecords;
+            }
+            
+            saveMedicalRecord(record) {
+                const db = this.getDatabase();
+                const index = db.medicalRecords.findIndex(r => r.id === record.id);
+                if (index !== -1) {
+                    db.medicalRecords[index] = record;
+                } else {
+                    db.medicalRecords.push(record);
+                }
+                this.saveDatabase(db);
+            }
+            
+            // CRUD para servicios
+            getServices() {
+                const db = this.getDatabase();
+                return db.services;
+            }
+            
+            saveService(service) {
+                const db = this.getDatabase();
+                const index = db.services.findIndex(s => s.id === service.id);
+                if (index !== -1) {
+                    db.services[index] = service;
+                } else {
+                    db.services.push(service);
+                }
+                this.saveDatabase(db);
+            }
+            
+            // CRUD para pagos
+            getPayments() {
+                const db = this.getDatabase();
+                return db.payments;
+            }
+            
+            savePayment(payment) {
+                const db = this.getDatabase();
+                db.payments.push(payment);
+                this.saveDatabase(db);
+            }
+            
+            // CRUD para vacunaciones
+            getVaccinations() {
+                const db = this.getDatabase();
+                return db.vaccinations;
+            }
+            
+            saveVaccination(vaccination) {
+                const db = this.getDatabase();
+                const index = db.vaccinations.findIndex(v => v.id === vaccination.id);
+                if (index !== -1) {
+                    db.vaccinations[index] = vaccination;
+                } else {
+                    db.vaccinations.push(vaccination);
+                }
+                this.saveDatabase(db);
+            }
+            
+            // Configuraciones
+            getSettings() {
+                const db = this.getDatabase();
+                return db.settings;
+            }
+            
+            updateSettings(settings) {
+                const db = this.getDatabase();
+                db.settings = { ...db.settings, ...settings };
+                this.saveDatabase(db);
+            }
+            
+            // Métodos de consulta
+            getPetsByOwner(owner) {
+                const pets = this.getPets();
+                return pets.filter(pet => pet.owner === owner);
+            }
+            
+            getAppointmentsByOwner(owner) {
+                const appointments = this.getAppointments();
+                return appointments.filter(apt => apt.owner === owner);
+            }
+            
+            getServicesByPet(petId) {
+                const services = this.getServices();
+                return services.filter(service => service.petId === petId);
+            }
+            
+            getVaccinationsByPet(petId) {
+                const vaccinations = this.getVaccinations();
+                return vaccinations.filter(v => v.petId === petId);
+            }
+            
+            // Métodos especiales para estadísticas
+            getDailyAppointments(date) {
+                const appointments = this.getAppointments();
+                return appointments.filter(apt => apt.date === date);
+            }
+            
+            getMonthlyAppointments(year, month) {
+                const appointments = this.getAppointments();
+                return appointments.filter(apt => {
+                    const aptDate = new Date(apt.date);
+                    return aptDate.getFullYear() === year && 
+                           aptDate.getMonth() + 1 === month;
+                });
+            }
+            
+            // Backup y restauración
+            backupData() {
+                return this.getDatabase();
+            }
+            
+            restoreData(data) {
+                localStorage.setItem('vetDatabase', JSON.stringify(data));
+            }
+            
+            // Limpiar base de datos (solo para desarrollo)
+            clearDatabase() {
+                this.initDatabase();
+            }
+        }
+        
+        // ============================================
+        // VARIABLES GLOBALES Y CONFIGURACIÓN
+        // ============================================
+        
+        let currentUser = null;
+        let currentCalendarDate = new Date();
+        let vetDB = new VetDatabase();
+        
+        // Elementos del DOM
+        const loginScreen = document.getElementById('login-screen');
+        const loginBtn = document.getElementById('login-btn');
+        const registerBtn = document.getElementById('register-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        const userName = document.getElementById('user-name');
+        const mainContainer = document.getElementById('main-container');
+        const registerModal = document.getElementById('register-modal');
+        const loginMessage = document.getElementById('login-message');
+        const registerMessage = document.getElementById('register-message');
+        
+        // ============================================
+        // FUNCIONES DE UTILIDAD
+        // ============================================
+        
+        function showToast(message, type = 'info', duration = 3000) {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                setTimeout(() => document.body.removeChild(toast), 300);
+            }, duration);
+        }
+        
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('es-ES', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+        }
+        
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('es-EC', {
+                style: 'currency',
+                currency: 'USD'
+            }).format(amount);
+        }
+        
+        // ============================================
+        // INICIALIZACIÓN Y AUTENTICACIÓN
+        // ============================================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            checkActiveSession();
+            setupAuthEventListeners();
+            showLoginScreen();
+            setupRealTimeValidations();
+            
+            // Verificar recordatorios automáticos
+            setInterval(checkAppointmentReminders, 300000);
+        });
+        
+        function checkActiveSession() {
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateUIForUser();
+                loadMainInterface();
+            }
+        }
+        
+        function showLoginScreen() {
+            loginScreen.classList.remove('hidden');
+            mainContainer.classList.add('hidden');
+        }
+        
+        function hideLoginScreen() {
+            loginScreen.classList.add('hidden');
+            mainContainer.classList.remove('hidden');
+        }
+        
+        function setupAuthEventListeners() {
+            document.getElementById('submit-login').addEventListener('click', login);
+            document.getElementById('go-to-register').addEventListener('click', showRegisterModal);
+            document.getElementById('submit-register').addEventListener('click', register);
+            document.getElementById('cancel-register').addEventListener('click', hideRegisterModal);
+            document.getElementById('close-register-modal').addEventListener('click', hideRegisterModal);
+            document.getElementById('go-to-login-from-register').addEventListener('click', function(e) {
+                e.preventDefault();
+                hideRegisterModal();
+            });
+            
+            registerBtn.addEventListener('click', showRegisterModal);
+            loginBtn.addEventListener('click', function() {
+                if (!currentUser) {
+                    if (loginScreen.classList.contains('hidden')) {
+                        logout();
+                    }
+                }
+            });
+            
+            logoutBtn.addEventListener('click', logout);
+            
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal-overlay')) {
+                    e.target.classList.add('hidden');
+                }
+            });
+            
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    hideAllModals();
+                }
+            });
+        }
+        
+        function setupRealTimeValidations() {
+            const emailInput = document.getElementById('register-email');
+            const passwordInput = document.getElementById('register-password');
+            const phoneInput = document.getElementById('register-phone');
+            const confirmPasswordInput = document.getElementById('register-confirm-password');
+            const usernameInput = document.getElementById('register-username');
+            const nameInput = document.getElementById('register-name');
+            const cedulaInput = document.getElementById('register-cedula');
+            
+            if (emailInput) {
+                emailInput.addEventListener('blur', validateEmailField);
+                emailInput.addEventListener('input', function() {
+                    clearFieldError('email');
+                    this.classList.remove('input-error', 'input-success');
+                });
+            }
+            
+            if (passwordInput) {
+                passwordInput.addEventListener('input', function() {
+                    validatePasswordField();
+                    validatePasswordMatch();
+                    checkPasswordStrength(this.value);
+                });
+            }
+            
+            if (confirmPasswordInput) {
+                confirmPasswordInput.addEventListener('input', validatePasswordMatch);
+            }
+            
+            if (phoneInput) {
+                phoneInput.addEventListener('blur', validatePhoneField);
+                phoneInput.addEventListener('input', function() {
+                    this.value = this.value.replace(/[^0-9]/g, '');
+                    clearFieldError('phone');
+                    this.classList.remove('input-error', 'input-success');
+                });
+            }
+            
+            if (usernameInput) {
+                usernameInput.addEventListener('blur', validateUsernameField);
+                usernameInput.addEventListener('input', function() {
+                    clearFieldError('username');
+                    this.classList.remove('input-error', 'input-success');
+                });
+            }
+            
+            if (nameInput) {
+                nameInput.addEventListener('blur', validateNameField);
+                nameInput.addEventListener('input', function() {
+                    clearFieldError('name');
+                    this.classList.remove('input-error', 'input-success');
+                });
+            }
+            
+            if (cedulaInput) {
+                cedulaInput.addEventListener('blur', validateCedulaField);
+                cedulaInput.addEventListener('input', function() {
+                    this.value = this.value.replace(/[^0-9]/g, '');
+                    clearFieldError('cedula');
+                    this.classList.remove('input-error', 'input-success');
+                });
+            }
+        }
+        
+        function hideAllModals() {
+            registerModal.classList.add('hidden');
+            const invoiceModal = document.getElementById('invoice-modal');
+            if (invoiceModal) invoiceModal.classList.add('hidden');
+        }
+        
+        function showRegisterModal() {
+            registerModal.classList.remove('hidden');
+            registerMessage.classList.add('hidden');
+            
+            document.getElementById('register-username').value = '';
+            document.getElementById('register-password').value = '';
+            document.getElementById('register-confirm-password').value = '';
+            document.getElementById('register-name').value = '';
+            document.getElementById('register-email').value = '';
+            document.getElementById('register-cedula').value = '';
+            document.getElementById('register-address').value = '';
+            document.getElementById('register-phone').value = '';
+            
+            clearAllFieldErrors();
+            document.getElementById('password-strength').textContent = '';
+        }
+        
+        function hideRegisterModal() {
+            registerModal.classList.add('hidden');
+        }
+        
+        function clearAllFieldErrors() {
+            const errorIds = ['username', 'password', 'confirm-password', 'name', 'email', 'cedula', 'phone'];
+            errorIds.forEach(id => {
+                clearFieldError(id);
+                const input = document.getElementById(`register-${id}`);
+                if (input) {
+                    input.classList.remove('input-error', 'input-success');
+                }
+            });
+        }
+        
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (!username || !password) {
+                showLoginMessage('Por favor ingrese usuario y contraseña', 'error');
+                return;
+            }
+            
+            const user = vetDB.getUser(username);
+            
+            if (user && user.password === password) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                updateUIForUser();
+                showLoginMessage('Inicio de sesión exitoso', 'success');
+                setTimeout(() => {
+                    loginMessage.classList.add('hidden');
+                    loadMainInterface();
+                }, 1000);
+            } else {
+                showLoginMessage('Usuario o contraseña incorrectos', 'error');
+            }
+        }
+        
+        function showLoginMessage(message, type) {
+            loginMessage.textContent = message;
+            loginMessage.className = `message ${type}`;
+            loginMessage.classList.remove('hidden');
+        }
+        
+        function register() {
+            const isValid = validateAllFields();
+            
+            if (!isValid) {
+                showRegisterMessage('Por favor corrija los errores en el formulario', 'error');
+                return;
+            }
+            
+            const username = document.getElementById('register-username').value;
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm-password').value;
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const cedula = document.getElementById('register-cedula').value;
+            const address = document.getElementById('register-address').value;
+            const phone = document.getElementById('register-phone').value;
+            
+            if (vetDB.getUser(username)) {
+                showFieldError('username', 'El nombre de usuario ya existe');
+                showRegisterMessage('El nombre de usuario ya existe', 'error');
+                return;
+            }
+            
+            const emailExists = Object.values(vetDB.getUsers()).some(user => user.email === email);
+            if (emailExists) {
+                showFieldError('email', 'Este correo electrónico ya está registrado');
+                showRegisterMessage('Este correo electrónico ya está registrado', 'error');
+                return;
+            }
+            
+            const cedulaExists = Object.values(vetDB.getUsers()).some(user => user.cedula === cedula);
+            if (cedulaExists) {
+                showFieldError('cedula', 'Este número de cédula ya está registrado');
+                showRegisterMessage('Este número de cédula ya está registrado', 'error');
+                return;
+            }
+            
+            const newUser = {
+                id: username,
+                username,
+                password,
+                type: 'client',
+                name,
+                email,
+                cedula,
+                address: address || '',
+                phone: phone || '',
+                createdAt: new Date().toISOString()
+            };
+            
+            vetDB.saveUser(newUser);
+            
+            showRegisterMessage('Registro exitoso. Ahora puede iniciar sesión', 'success');
+            
+            setTimeout(() => {
+                hideRegisterModal();
+                currentUser = newUser;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                updateUIForUser();
+                loadMainInterface();
+            }, 1500);
+        }
+        
+        function validateAllFields() {
+            let isValid = true;
+            
+            if (!validateUsernameField()) isValid = false;
+            if (!validatePasswordField()) isValid = false;
+            if (!validatePasswordMatch()) isValid = false;
+            if (!validateNameField()) isValid = false;
+            if (!validateEmailField()) isValid = false;
+            if (!validateCedulaField()) isValid = false;
+            if (!validatePhoneField()) isValid = false;
+            
+            return isValid;
+        }
+        
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+        
+        function isValidPassword(password) {
+            return password.length >= 6;
+        }
+        
+        function isValidCedula(cedula) {
+            return /^\d{10}$/.test(cedula);
+        }
+        
+        function isValidPhone(phone) {
+            if (!phone) return true;
+            const phoneRegex = /^\d{10}$/;
+            return phoneRegex.test(phone);
+        }
+        
+        function checkPasswordStrength(password) {
+            const strengthDiv = document.getElementById('password-strength');
+            if (!strengthDiv) return;
+            
+            if (!password) {
+                strengthDiv.textContent = '';
+                strengthDiv.className = 'password-strength';
+                return;
+            }
+            
+            let strength = 0;
+            let message = '';
+            let className = '';
+            
+            if (password.length >= 8) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+            
+            if (password.length < 6) {
+                message = 'Muy débil (mínimo 6 caracteres)';
+                className = 'strength-weak';
+            } else if (strength < 2) {
+                message = 'Débil';
+                className = 'strength-weak';
+            } else if (strength < 4) {
+                message = 'Moderada';
+                className = 'strength-medium';
+            } else {
+                message = 'Fuerte';
+                className = 'strength-strong';
+            }
+            
+            strengthDiv.textContent = `Seguridad: ${message}`;
+            strengthDiv.className = `password-strength ${className}`;
+        }
+        
+        function validateUsernameField() {
+            const usernameInput = document.getElementById('register-username');
+            const username = usernameInput.value;
+            
+            if (!username) {
+                showFieldError('username', 'El nombre de usuario es obligatorio');
+                return false;
+            }
+            
+            if (username.length < 3) {
+                showFieldError('username', 'El nombre de usuario debe tener al menos 3 caracteres');
+                return false;
+            }
+            
+            clearFieldError('username');
+            usernameInput.classList.add('input-success');
+            return true;
+        }
+        
+        function validatePasswordField() {
+            const passwordInput = document.getElementById('register-password');
+            const password = passwordInput.value;
+            
+            if (!password) {
+                showFieldError('password', 'La contraseña es obligatoria');
+                return false;
+            }
+            
+            if (!isValidPassword(password)) {
+                showFieldError('password', 'La contraseña debe tener al menos 6 caracteres');
+                return false;
+            }
+            
+            clearFieldError('password');
+            passwordInput.classList.add('input-success');
+            return true;
+        }
+        
+        function validatePasswordMatch() {
+            const passwordInput = document.getElementById('register-password');
+            const confirmInput = document.getElementById('register-confirm-password');
+            const password = passwordInput.value;
+            const confirm = confirmInput.value;
+            
+            if (!confirm) {
+                showFieldError('confirm-password', 'Por favor confirme su contraseña');
+                return false;
+            }
+            
+            if (password !== confirm) {
+                showFieldError('confirm-password', 'Las contraseñas no coinciden');
+                return false;
+            }
+            
+            clearFieldError('confirm-password');
+            confirmInput.classList.add('input-success');
+            return true;
+        }
+        
+        function validateNameField() {
+            const nameInput = document.getElementById('register-name');
+            const name = nameInput.value;
+            
+            if (!name) {
+                showFieldError('name', 'El nombre completo es obligatorio');
+                return false;
+            }
+            
+            if (name.length < 2) {
+                showFieldError('name', 'El nombre debe tener al menos 2 caracteres');
+                return false;
+            }
+            
+            clearFieldError('name');
+            nameInput.classList.add('input-success');
+            return true;
+        }
+        
+        function validateEmailField() {
+            const emailInput = document.getElementById('register-email');
+            const email = emailInput.value;
+            
+            if (!email) {
+                showFieldError('email', 'El correo electrónico es obligatorio');
+                return false;
+            }
+            
+            if (!isValidEmail(email)) {
+                showFieldError('email', 'Por favor ingrese un correo electrónico válido');
+                return false;
+            }
+            
+            clearFieldError('email');
+            emailInput.classList.add('input-success');
+            return true;
+        }
+        
+        function validateCedulaField() {
+            const cedulaInput = document.getElementById('register-cedula');
+            const cedula = cedulaInput.value;
+            
+            if (!cedula) {
+                showFieldError('cedula', 'El número de cédula es obligatorio');
+                return false;
+            }
+            
+            if (!isValidCedula(cedula)) {
+                showFieldError('cedula', 'La cédula debe tener exactamente 10 dígitos');
+                return false;
+            }
+            
+            clearFieldError('cedula');
+            cedulaInput.classList.add('input-success');
+            return true;
+        }
+        
+        function validatePhoneField() {
+            const phoneInput = document.getElementById('register-phone');
+            const phone = phoneInput.value;
+            
+            if (phone && !isValidPhone(phone)) {
+                showFieldError('phone', 'El teléfono debe tener exactamente 10 dígitos');
+                return false;
+            }
+            
+            clearFieldError('phone');
+            if (phone) {
+                phoneInput.classList.add('input-success');
+            }
+            return true;
+        }
+        
+        function showFieldError(fieldId, message) {
+            const errorDiv = document.getElementById(`${fieldId}-error`);
+            if (errorDiv) {
+                errorDiv.textContent = message;
+                errorDiv.style.display = 'block';
+            }
+            
+            const input = document.getElementById(`register-${fieldId}`);
+            if (input) {
+                input.classList.add('input-error');
+                input.classList.remove('input-success');
+            }
+        }
+        
+        function clearFieldError(fieldId) {
+            const errorDiv = document.getElementById(`${fieldId}-error`);
+            if (errorDiv) {
+                errorDiv.textContent = '';
+                errorDiv.style.display = 'none';
+            }
+        }
+        
+        function showRegisterMessage(message, type) {
+            registerMessage.textContent = message;
+            registerMessage.className = `message ${type}`;
+            registerMessage.classList.remove('hidden');
+        }
+        
+        function updateUIForUser() {
+            userName.textContent = currentUser.name || currentUser.username;
+            loginBtn.classList.add('hidden');
+            logoutBtn.classList.remove('hidden');
+            registerBtn.classList.add('hidden');
+        }
+        
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            userName.textContent = 'Invitado';
+            loginBtn.classList.remove('hidden');
+            registerBtn.classList.remove('hidden');
+            logoutBtn.classList.add('hidden');
+            
+            mainContainer.innerHTML = '';
+            showLoginScreen();
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            loginMessage.classList.add('hidden');
+        }
+        
+        // ============================================
+        // INTERFAZ PRINCIPAL
+        // ============================================
+        
+        function loadMainInterface() {
+            mainContainer.innerHTML = '';
+            
+            if (currentUser.type === 'admin') {
+                loadAdminInterface();
+            } else {
+                loadClientInterface();
+            }
+            
+            initializeLoadedInterface();
+            hideLoginScreen();
+        }
+        
+        function loadClientInterface() {
+            mainContainer.innerHTML = `
+                <div id="client-tabs" class="tabs">
+                    <div class="tab active" data-tab="dashboard-client">Dashboard</div>
+                    <div class="tab" data-tab="appointment">Agendar Cita</div>
+                    <div class="tab" data-tab="calendar">Calendario</div>
+                    <div class="tab" data-tab="pets">Mis Mascotas</div>
+                    <div class="tab" data-tab="vaccinations">Carnet de Vacunación</div>
+                    <div class="tab" data-tab="history">Historial Médico</div>
+                </div>
+                
+                <div id="client-content">
+                    <div id="dashboard-client" class="tab-content active">
+                        <h2>Mi Dashboard</h2>
+                        <div class="dashboard-stats">
+                            <div class="stat-card">
+                                <h3>Mis Mascotas</h3>
+                                <div class="number" id="client-total-pets">0</div>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Citas del Mes</h3>
+                                <div class="number" id="client-monthly-appointments">0</div>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Citas Pendientes</h3>
+                                <div class="number" id="client-pending-appointments">0</div>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Última Visita</h3>
+                                <div class="number" id="client-last-visit">-</div>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <h3>Mis Próximas Citas</h3>
+                            <button id="send-reminder-btn" class="btn btn-sm btn-warning" style="margin-bottom: 10px;">Recordarme mis citas por correo</button>
+                            <div id="client-next-appointments" class="client-appointments-list"></div>
+                        </div>
+                        
+                        <div class="chart-container" style="margin-top: 20px;">
+                            <h3>Recordatorios Importantes</h3>
+                            <div id="client-reminders"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="appointment" class="tab-content">
+                        <h2>Agendar Nueva Cita</h2>
+                        <div class="form-group">
+                            <label for="pet-select">Seleccionar Mascota</label>
+                            <select id="pet-select">
+                                <option value="">-- Seleccione una mascota --</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointment-date">Fecha de la Cita</label>
+                            <input type="date" id="appointment-date">
+                        </div>
+                        <div class="form-group">
+                            <label for="appointment-time">Hora de la Cita</label>
+                            <select id="appointment-time">
+                                <option value="">-- Seleccione una hora --</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointment-reason">Motivo de la Consulta</label>
+                            <textarea id="appointment-reason" rows="3"></textarea>
+                        </div>
+                        <button id="schedule-btn" class="btn">Agendar Cita</button>
+                    </div>
+                    
+                    <div id="calendar" class="tab-content">
+                        <h2>Calendario de Citas</h2>
+                        <div class="month-navigation">
+                            <button id="prev-month">← Mes Anterior</button>
+                            <div class="current-month" id="current-month">Enero 2025</div>
+                            <button id="next-month">Mes Siguiente →</button>
+                        </div>
+                        <div class="calendar" id="calendar-view"></div>
+                    </div>
+                    
+                    <div id="pets" class="tab-content">
+                        <h2>Mis Mascotas</h2>
+                        <button id="add-pet-btn" class="btn">Agregar Mascota</button>
+                        <div class="pet-list" id="pet-list"></div>
+                    </div>
+                    
+                    <div id="vaccinations" class="tab-content">
+                        <h2>Carnet de Vacunación</h2>
+                        <div class="form-group">
+                            <label for="vaccination-pet-select">Seleccionar Mascota</label>
+                            <select id="vaccination-pet-select">
+                                <option value="">-- Seleccione una mascota --</option>
+                            </select>
+                        </div>
+                        <div id="vaccination-list"></div>
+                    </div>
+                    
+                    <div id="history" class="tab-content">
+                        <h2>Historial Médico</h2>
+                        <div class="form-group">
+                            <label for="history-pet-select">Seleccionar Mascota</label>
+                            <select id="history-pet-select">
+                                <option value="">-- Seleccione una mascota --</option>
+                            </select>
+                        </div>
+                        <div id="medical-history"></div>
+                    </div>
+                </div>
+                
+                <div id="add-pet-modal" class="modal-overlay hidden">
+                    <div class="modal-content">
+                        <button class="modal-close" id="close-pet-modal">&times;</button>
+                        <div class="modal-header">
+                            <h2 class="modal-title">Agregar Mascota</h2>
+                        </div>
+                        <div class="form-group">
+                            <label for="pet-name">Nombre de la Mascota</label>
+                            <input type="text" id="pet-name" placeholder="Nombre">
+                        </div>
+                        <div class="animal-type-group">
+                            <div class="form-group">
+                                <label for="pet-type">Clase de Animal *</label>
+                                <select id="pet-type">
+                                    <option value="">-- Seleccione clase --</option>
+                                    <option value="mamífero">Mamífero</option>
+                                    <option value="ave">Ave</option>
+                                    <option value="reptil">Reptil</option>
+                                    <option value="anfibio">Anfibio</option>
+                                    <option value="pez">Pez</option>
+                                    <option value="otro">Otro</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="pet-other-type">Especificar Animal (si es "otro")</label>
+                                <input type="text" id="pet-other-type" placeholder="Ej: Conejo, Hámster, etc.">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="pet-species">Especie/Raza</label>
+                            <input type="text" id="pet-species" placeholder="Ej: Labrador, Siames, etc.">
+                        </div>
+                        <div class="form-group">
+                            <label for="pet-age">Edad</label>
+                            <input type="number" id="pet-age" placeholder="Edad en años">
+                        </div>
+                        <div class="form-group">
+                            <label for="pet-weight">Peso (kg)</label>
+                            <input type="number" id="pet-weight" step="0.1" placeholder="Peso en kg">
+                        </div>
+                        <div class="form-group">
+                            <label for="pet-color">Color</label>
+                            <input type="text" id="pet-color" placeholder="Color principal">
+                        </div>
+                        <div style="display: flex; gap: 10px; margin-top: 20px;">
+                            <button id="save-pet" class="btn" style="flex: 1;">Guardar Mascota</button>
+                            <button id="cancel-pet" class="btn btn-secondary" style="flex: 1;">Cancelar</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function loadAdminInterface() {
+            mainContainer.innerHTML = `
+                <div id="admin-tabs" class="tabs admin-tabs">
+                    <div class="tab active" data-tab="dashboard">Dashboard</div>
+                    <div class="tab" data-tab="appointments-admin">Gestión de Citas</div>
+                    <div class="tab" data-tab="cupos">Control de Cupos</div>
+                    <div class="tab" data-tab="medical-records">Historial Médico</div>
+                    <div class="tab" data-tab="billing">Facturación</div>
+                    <div class="tab" data-tab="user-management">Gestión de Usuarios</div>
+                    <div class="tab" data-tab="vaccinations-admin">Vacunaciones</div>
+                </div>
+                
+                <div id="admin-content">
+                    <div id="dashboard" class="tab-content active">
+                        <h2>Dashboard</h2>
+                        <div class="dashboard-stats">
+                            <div class="stat-card">
+                                <h3>Mascotas Registradas</h3>
+                                <div class="number" id="total-pets">0</div>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Citas del Día</h3>
+                                <div class="number" id="daily-appointments">0</div>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Citas del Mes</h3>
+                                <div class="number" id="monthly-appointments">0</div>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Citas Canceladas</h3>
+                                <div class="number" id="cancelled-appointments">0</div>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <h3>Citas por Mes</h3>
+                            <div class="chart" id="appointments-chart"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="appointments-admin" class="tab-content">
+                        <h2>Gestión de Citas</h2>
+                        
+                        <div class="filter-section">
+                            <h3>Filtrar Citas</h3>
+                            <div class="filter-row">
+                                <div class="filter-group">
+                                    <label for="filter-date">Fecha</label>
+                                    <input type="date" id="filter-date">
+                                </div>
+                                <div class="filter-group">
+                                    <label for="filter-status">Estado</label>
+                                    <select id="filter-status">
+                                        <option value="">Todos los estados</option>
+                                        <option value="programada">Programada</option>
+                                        <option value="completada">Completada</option>
+                                        <option value="cancelada">Cancelada</option>
+                                    </select>
+                                </div>
+                                <div class="filter-group">
+                                    <label for="filter-pet">Mascota</label>
+                                    <select id="filter-pet">
+                                        <option value="">Todas las mascotas</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="filter-row">
+                                <button id="apply-filter" class="btn">Aplicar Filtros</button>
+                                <button id="clear-filter" class="btn btn-secondary">Limpiar Filtros</button>
+                                <button id="show-today" class="btn btn-success">Citas de Hoy</button>
+                                <button id="send-all-reminders" class="btn btn-warning">Enviar Recordatorios</button>
+                            </div>
+                        </div>
+                        
+                        <div class="appointment-list" id="admin-appointment-list"></div>
+                    </div>
+                    
+                    <div id="cupos" class="tab-content">
+                        <h2>Control de Cupos Diarios</h2>
+                        <div class="form-group">
+                            <label for="daily-limit">Límite Diario de Citas</label>
+                            <input type="number" id="daily-limit" value="10" min="1">
+                            <button id="update-limit" class="btn">Actualizar Límite</button>
+                        </div>
+                        
+                        <h3>Configurar Cupos por Día Específico</h3>
+                        <div class="form-group">
+                            <label for="specific-date">Fecha</label>
+                            <input type="date" id="specific-date">
+                        </div>
+                        <div class="form-group">
+                            <label for="specific-limit">Límite para esta fecha</label>
+                            <input type="number" id="specific-limit" min="0">
+                            <button id="set-specific-limit" class="btn">Establecer Límite</button>
+                        </div>
+                        
+                        <h3>Bloquear Días sin Atención</h3>
+                        <div class="form-group">
+                            <label for="block-date">Fecha a Bloquear</label>
+                            <input type="date" id="block-date">
+                            <button id="block-day" class="btn">Bloquear Día</button>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="unblock-date">Fecha a Desbloquear</label>
+                            <input type="date" id="unblock-date">
+                            <button id="unblock-day" class="btn">Desbloquear Día</button>
+                        </div>
+                    </div>
+                    
+                    <div id="medical-records" class="tab-content">
+                        <h2>Gestión de Historial Médico</h2>
+                        <div class="form-group">
+                            <label for="admin-pet-select">Seleccionar Mascota</label>
+                            <select id="admin-pet-select">
+                                <option value="">-- Seleccione una mascota --</option>
+                            </select>
+                        </div>
+                        
+                        <div id="admin-medical-history"></div>
+                        
+                        <h3>Agregar Entrada al Historial</h3>
+                        <div class="form-group">
+                            <label for="record-date">Fecha</label>
+                            <input type="date" id="record-date">
+                        </div>
+                        <div class="form-group">
+                            <label for="record-vet">Veterinario</label>
+                            <input type="text" id="record-vet">
+                        </div>
+                        <div class="form-group">
+                            <label for="record-diagnosis">Diagnóstico</label>
+                            <textarea id="record-diagnosis" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="record-treatment">Tratamiento</label>
+                            <textarea id="record-treatment" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="record-notes">Notas Adicionales</label>
+                            <textarea id="record-notes" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="record-cost">Costo Total ($)</label>
+                            <input type="number" id="record-cost" step="0.01" min="0">
+                        </div>
+                        <button id="add-medical-record" class="btn">Agregar al Historial</button>
+                        <button id="export-pdf" class="btn btn-secondary">Exportar a PDF</button>
+                    </div>
+                    
+                    <div id="billing" class="tab-content">
+                        <h2>Facturación</h2>
+                        <div class="form-group">
+                            <label for="billing-pet-select">Seleccionar Mascota</label>
+                            <select id="billing-pet-select">
+                                <option value="">-- Seleccione una mascota --</option>
+                            </select>
+                        </div>
+                        
+                        <div id="billing-client-info" class="invoice-client" style="display: none;"></div>
+                        
+                        <div class="form-group">
+                            <button id="change-billing-client" class="btn btn-sm btn-secondary">Cambiar Cliente Factura</button>
+                            <button id="edit-client-address" class="btn btn-sm btn-warning">Editar Dirección</button>
+                        </div>
+                        
+                        <h3>Registrar Servicios</h3>
+                        <div class="form-group">
+                            <label for="service-description">Descripción del Servicio</label>
+                            <input type="text" id="service-description">
+                        </div>
+                        <div class="form-group">
+                            <label for="service-cost">Costo ($)</label>
+                            <input type="number" id="service-cost" min="0" step="0.01">
+                        </div>
+                        <button id="add-service" class="btn">Agregar Servicio</button>
+                        
+                        <div class="service-list" id="service-list"></div>
+                        
+                        <div class="total" id="total-amount">Total: $0.00</div>
+                        <button id="complete-payment" class="btn">Generar Factura</button>
+                        
+                        <h3>Historial de Facturas</h3>
+                        <div id="payment-history"></div>
+                    </div>
+                    
+                    <div id="user-management" class="tab-content">
+                        <h2>Gestión de Usuarios</h2>
+                        <h3>Clientes Registrados</h3>
+                        <div id="clients-list"></div>
+                    </div>
+                    
+                    <div id="vaccinations-admin" class="tab-content">
+                        <h2>Gestión de Vacunaciones</h2>
+                        <div class="form-group">
+                            <label for="admin-vaccination-pet-select">Seleccionar Mascota</label>
+                            <select id="admin-vaccination-pet-select">
+                                <option value="">-- Seleccione una mascota --</option>
+                            </select>
+                        </div>
+                        
+                        <h3>Registrar Vacunación</h3>
+                        <div class="form-group">
+                            <label for="vaccine-name">Nombre de la Vacuna</label>
+                            <input type="text" id="vaccine-name" placeholder="Ej: Rabia, Parvovirus, etc.">
+                        </div>
+                        <div class="form-group">
+                            <label for="vaccine-date">Fecha de Aplicación</label>
+                            <input type="date" id="vaccine-date">
+                        </div>
+                        <div class="form-group">
+                            <label for="vaccine-duration">Duración (días)</label>
+                            <input type="number" id="vaccine-duration" value="365" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="vaccine-lot">Número de Lote</label>
+                            <input type="text" id="vaccine-lot" placeholder="Número de lote">
+                        </div>
+                        <button id="add-vaccination" class="btn">Registrar Vacunación</button>
+                        
+                        <div id="admin-vaccination-list" style="margin-top: 30px;"></div>
+                    </div>
+                </div>
+                
+                <div id="change-client-modal" class="modal-overlay hidden">
+                    <div class="modal-content">
+                        <button class="modal-close" id="close-client-modal">&times;</button>
+                        <div class="modal-header">
+                            <h2 class="modal-title">Seleccionar Cliente para Factura</h2>
+                        </div>
+                        <div class="form-group">
+                            <label for="select-client">Cliente</label>
+                            <select id="select-client" style="width: 100%; padding: 10px;">
+                                <option value="">-- Seleccione un cliente --</option>
+                            </select>
+                        </div>
+                        <div style="display: flex; gap: 10px; margin-top: 20px;">
+                            <button id="confirm-client" class="btn" style="flex: 1;">Seleccionar</button>
+                            <button id="cancel-client" class="btn btn-secondary" style="flex: 1;">Cancelar</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="edit-address-modal" class="modal-overlay hidden">
+                    <div class="modal-content">
+                        <button class="modal-close" id="close-address-modal">&times;</button>
+                        <div class="modal-header">
+                            <h2 class="modal-title">Editar Dirección del Cliente</h2>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-address">Nueva Dirección</label>
+                            <textarea id="edit-address" rows="3" placeholder="Dirección completa"></textarea>
+                        </div>
+                        <div style="display: flex; gap: 10px; margin-top: 20px;">
+                            <button id="save-address" class="btn" style="flex: 1;">Guardar Cambios</button>
+                            <button id="cancel-address" class="btn btn-secondary" style="flex: 1;">Cancelar</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function initializeLoadedInterface() {
+            renderCalendar();
+            updatePetSelects();
+            renderPetList();
+            
+            if (currentUser.type === 'admin') {
+                updateDashboard();
+                renderClientsList();
+                updateFilterPets();
+                setupAdminEventListeners();
+            } else {
+                updateClientDashboard();
+            }
+            
+            setupInterfaceEventListeners();
+        }
+        
+        function setupInterfaceEventListeners() {
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    switchTab(tabId);
+                    
+                    if (tabId === 'calendar') {
+                        renderCalendar();
+                    } else if (tabId === 'history') {
+                        renderClientMedicalHistory();
+                    } else if (tabId === 'vaccinations') {
+                        renderVaccinationList();
+                    } else if (tabId === 'appointments-admin') {
+                        renderAdminAppointments();
+                    } else if (tabId === 'dashboard') {
+                        updateDashboard();
+                    } else if (tabId === 'dashboard-client') {
+                        updateClientDashboard();
+                    } else if (tabId === 'vaccinations-admin') {
+                        renderAdminVaccinationList();
+                    }
+                });
+            });
+            
+            if (currentUser.type === 'client') {
+                document.getElementById('add-pet-btn').addEventListener('click', showAddPetModal);
+                document.getElementById('save-pet').addEventListener('click', savePet);
+                document.getElementById('cancel-pet').addEventListener('click', hideAddPetModal);
+                document.getElementById('close-pet-modal').addEventListener('click', hideAddPetModal);
+                
+                document.getElementById('pet-type').addEventListener('change', function() {
+                    const otherTypeInput = document.getElementById('pet-other-type');
+                    if (this.value === 'otro') {
+                        otherTypeInput.style.display = 'block';
+                        otherTypeInput.required = true;
+                    } else {
+                        otherTypeInput.style.display = 'block';
+                        otherTypeInput.required = false;
+                        otherTypeInput.value = '';
+                    }
+                });
+                
+                document.getElementById('schedule-btn').addEventListener('click', scheduleAppointment);
+                document.getElementById('appointment-date').addEventListener('change', updateAvailableTimes);
+                document.getElementById('history-pet-select').addEventListener('change', renderClientMedicalHistory);
+                document.getElementById('vaccination-pet-select').addEventListener('change', renderVaccinationList);
+                
+                const sendReminderBtn = document.getElementById('send-reminder-btn');
+                if (sendReminderBtn) {
+                    sendReminderBtn.addEventListener('click', sendAppointmentReminders);
+                }
+            }
+            
+            if (document.getElementById('prev-month')) {
+                document.getElementById('prev-month').addEventListener('click', function() {
+                    currentCalendarDate.setMonth(currentCalendarDate.getMonth() - 1);
+                    renderCalendar();
+                });
+                
+                document.getElementById('next-month').addEventListener('click', function() {
+                    currentCalendarDate.setMonth(currentCalendarDate.getMonth() + 1);
+                    renderCalendar();
+                });
+            }
+        }
+        
+        function setupAdminEventListeners() {
+            document.getElementById('apply-filter').addEventListener('click', renderAdminAppointments);
+            document.getElementById('clear-filter').addEventListener('click', clearFilters);
+            document.getElementById('show-today').addEventListener('click', showTodayAppointments);
+            
+            const sendAllRemindersBtn = document.getElementById('send-all-reminders');
+            if (sendAllRemindersBtn) {
+                sendAllRemindersBtn.addEventListener('click', sendAllAppointmentReminders);
+            }
+            
+            document.getElementById('update-limit').addEventListener('click', updateDailyLimit);
+            document.getElementById('set-specific-limit').addEventListener('click', setSpecificLimit);
+            document.getElementById('block-day').addEventListener('click', blockDay);
+            document.getElementById('unblock-day').addEventListener('click', unblockDay);
+            
+            document.getElementById('add-medical-record').addEventListener('click', addMedicalRecord);
+            document.getElementById('export-pdf').addEventListener('click', exportToPDF);
+            document.getElementById('admin-pet-select').addEventListener('change', renderMedicalHistory);
+            
+            document.getElementById('add-service').addEventListener('click', addService);
+            document.getElementById('complete-payment').addEventListener('click', generateInvoice);
+            document.getElementById('billing-pet-select').addEventListener('change', function() {
+                updateBillingClientInfo();
+                renderServiceList();
+                updateTotal();
+                renderPaymentHistory();
+            });
+            
+            document.getElementById('change-billing-client').addEventListener('click', showChangeClientModal);
+            document.getElementById('edit-client-address').addEventListener('click', showEditAddressModal);
+            
+            document.getElementById('add-vaccination').addEventListener('click', addVaccination);
+            document.getElementById('admin-vaccination-pet-select').addEventListener('change', renderAdminVaccinationList);
+        }
+        
+        // ============================================
+        // FUNCIONES DE LA APLICACIÓN
+        // ============================================
+        
+        function showAddPetModal() {
+            const modal = document.getElementById('add-pet-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                document.getElementById('pet-name').value = '';
+                document.getElementById('pet-type').value = '';
+                document.getElementById('pet-other-type').value = '';
+                document.getElementById('pet-species').value = '';
+                document.getElementById('pet-age').value = '';
+                document.getElementById('pet-weight').value = '';
+                document.getElementById('pet-color').value = '';
+                document.getElementById('pet-other-type').style.display = 'none';
+            }
+        }
+        
+        function hideAddPetModal() {
+            const modal = document.getElementById('add-pet-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+            }
+        }
+        
+        function savePet() {
+            const name = document.getElementById('pet-name').value;
+            const type = document.getElementById('pet-type').value;
+            const otherType = document.getElementById('pet-other-type').value;
+            const species = document.getElementById('pet-species').value;
+            const age = document.getElementById('pet-age').value;
+            const weight = document.getElementById('pet-weight').value;
+            const color = document.getElementById('pet-color').value;
+            
+            if (!name) {
+                alert('Por favor ingrese el nombre de la mascota');
+                return;
+            }
+            
+            if (!type) {
+                alert('Por favor seleccione la clase de animal');
+                return;
+            }
+            
+            if (type === 'otro' && !otherType) {
+                alert('Por favor especifique el tipo de animal');
+                return;
+            }
+            
+            const finalType = type === 'otro' ? otherType : type;
+            
+            const newPet = {
+                id: Date.now(),
+                name,
+                type: finalType,
+                species: species || 'No especificada',
+                age: age || '0',
+                weight: weight || '0',
+                color: color || 'No especificado',
+                owner: currentUser.username,
+                animalClass: type,
+                createdAt: new Date().toISOString()
+            };
+            
+            vetDB.savePet(newPet);
+            createDefaultVaccinations(newPet);
+            updatePetSelects();
+            renderPetList();
+            
+            if (currentUser.type === 'client') {
+                updateClientDashboard();
+            } else if (currentUser.type === 'admin') {
+                updateFilterPets();
+            }
+            
+            hideAddPetModal();
+            showToast('Mascota agregada exitosamente', 'success');
+        }
+        
+        function createDefaultVaccinations(pet) {
+            let commonVaccines = [];
+            
+            if (pet.animalClass === 'mamífero' || pet.type.toLowerCase().includes('perro') || pet.type.toLowerCase().includes('gato')) {
+                commonVaccines = [
+                    { name: "Rabia", duration: 365 },
+                    { name: "Parvovirus", duration: 365 },
+                    { name: "Moquillo", duration: 365 },
+                    { name: "Hepatitis", duration: 365 },
+                    { name: "Leptospirosis", duration: 180 }
+                ];
+            } else if (pet.animalClass === 'ave') {
+                commonVaccines = [
+                    { name: "Newcastle", duration: 365 },
+                    { name: "Bronquitis Infecciosa", duration: 365 },
+                    { name: "Viruela Aviar", duration: 365 }
+                ];
+            } else if (pet.animalClass === 'reptil') {
+                commonVaccines = [
+                    { name: "Desparasitación General", duration: 180 }
+                ];
+            } else {
+                commonVaccines = [
+                    { name: "Vacuna General", duration: 365 },
+                    { name: "Desparasitación", duration: 180 }
+                ];
+            }
+            
+            commonVaccines.forEach(vaccine => {
+                const nextDueDate = new Date();
+                nextDueDate.setDate(nextDueDate.getDate() + 30);
+                
+                const newVaccination = {
+                    id: Date.now() + Math.random(),
+                    petId: pet.id,
+                    petName: pet.name,
+                    vaccineName: vaccine.name,
+                    dateAdministered: null,
+                    nextDueDate: nextDueDate.toISOString().split('T')[0],
+                    status: "pendiente",
+                    durationDays: vaccine.duration,
+                    lotNumber: ""
+                };
+                
+                vetDB.saveVaccination(newVaccination);
+            });
+        }
+        
+        function updatePetSelects() {
+            const petSelects = document.querySelectorAll('select[id$="pet-select"]');
+            petSelects.forEach(select => {
+                if (select) {
+                    select.innerHTML = '<option value="">-- Seleccione una mascota --</option>';
+                    const userPets = vetDB.getPetsByOwner(currentUser?.username);
+                    
+                    if (currentUser?.type === 'admin') {
+                        userPets.push(...vetDB.getPets());
+                    }
+                    
+                    userPets.forEach(pet => {
+                        const option = document.createElement('option');
+                        option.value = pet.id;
+                        option.textContent = `${pet.name} (${pet.type})`;
+                        select.appendChild(option);
+                    });
+                }
+            });
+        }
+        
+        function renderPetList() {
+            const petList = document.getElementById('pet-list');
+            if (!petList) return;
+            
+            petList.innerHTML = '';
+            
+            const userPets = vetDB.getPetsByOwner(currentUser?.username);
+            
+            if (userPets.length === 0) {
+                petList.innerHTML = '<p>No tiene mascotas registradas. Haga clic en "Agregar Mascota" para registrar su primera mascota.</p>';
+                return;
+            }
+            
+            userPets.forEach(pet => {
+                const petCard = document.createElement('div');
+                petCard.className = 'pet-card';
+                petCard.innerHTML = `
+                    <h3>${pet.name}</h3>
+                    <p><strong>Clase:</strong> ${pet.animalClass || 'No especificada'}</p>
+                    <p><strong>Tipo:</strong> ${pet.type}</p>
+                    ${pet.species ? `<p><strong>Especie/Raza:</strong> ${pet.species}</p>` : ''}
+                    ${pet.age ? `<p><strong>Edad:</strong> ${pet.age} años</p>` : ''}
+                    ${pet.weight ? `<p><strong>Peso:</strong> ${pet.weight} kg</p>` : ''}
+                    ${pet.color ? `<p><strong>Color:</strong> ${pet.color}</p>` : ''}
+                `;
+                petList.appendChild(petCard);
+            });
+        }
+        
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            const tabElement = document.getElementById(tabId);
+            if (tabElement) {
+                tabElement.classList.add('active');
+            }
+            
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            const activeTab = document.querySelector(`.tab[data-tab="${tabId}"]`);
+            if (activeTab) {
+                activeTab.classList.add('active');
+            }
+        }
+        
+        function updateAvailableTimes() {
+            const date = document.getElementById('appointment-date')?.value;
+            const timeSelect = document.getElementById('appointment-time');
+            
+            if (!date || !timeSelect) {
+                return;
+            }
+            
+            const settings = vetDB.getSettings();
+            if (settings.blockedDays.includes(date)) {
+                timeSelect.innerHTML = '<option value="">-- Día bloqueado sin atención --</option>';
+                return;
+            }
+            
+            const existingAppointments = vetDB.getDailyAppointments(date);
+            const limit = settings.specificLimits[date] || settings.dailyLimit;
+            
+            timeSelect.innerHTML = '<option value="">-- Seleccione una hora --</option>';
+            
+            for (let hour = 9; hour <= 17; hour++) {
+                const time = `${hour}:00`;
+                const hasAppointment = existingAppointments.some(apt => apt.time === time);
+                
+                if (!hasAppointment && existingAppointments.length < limit) {
+                    const option = document.createElement('option');
+                    option.value = time;
+                    option.textContent = time;
+                    timeSelect.appendChild(option);
+                }
+            }
+            
+            if (timeSelect.options.length <= 1) {
+                timeSelect.innerHTML = '<option value="">-- No hay horarios disponibles --</option>';
+            }
+        }
+        
+        function scheduleAppointment() {
+            const petId = document.getElementById('pet-select')?.value;
+            const date = document.getElementById('appointment-date')?.value;
+            const time = document.getElementById('appointment-time')?.value;
+            const reason = document.getElementById('appointment-reason')?.value;
+            
+            if (!petId || !date || !time || !reason) {
+                alert('Por favor complete todos los campos');
+                return;
+            }
+            
+            const settings = vetDB.getSettings();
+            if (settings.blockedDays.includes(date)) {
+                alert('Este día está bloqueado para atención');
+                return;
+            }
+            
+            const pet = vetDB.getPet(parseInt(petId));
+            
+            const newAppointment = {
+                id: Date.now(),
+                petId: parseInt(petId),
+                petName: pet.name,
+                date,
+                time,
+                reason,
+                status: 'programada',
+                owner: currentUser.username,
+                cost: 0,
+                services: [],
+                createdAt: new Date().toISOString()
+            };
+            
+            vetDB.saveAppointment(newAppointment);
+            sendAppointmentReminder(newAppointment, currentUser);
+            
+            alert('Cita agendada exitosamente. Se ha enviado un recordatorio a su correo.');
+            
+            document.getElementById('appointment-date').value = '';
+            document.getElementById('appointment-time').innerHTML = '<option value="">-- Seleccione una hora --</option>';
+            document.getElementById('appointment-reason').value = '';
+            
+            updateClientDashboard();
+            renderCalendar();
+        }
+        
+        function renderCalendar() {
+            const calendarView = document.getElementById('calendar-view');
+            if (!calendarView) return;
+            
+            calendarView.innerHTML = '';
+            
+            const monthNames = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+                "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+            const currentMonthElement = document.getElementById('current-month');
+            if (currentMonthElement) {
+                currentMonthElement.textContent = `${monthNames[currentCalendarDate.getMonth()]} ${currentCalendarDate.getFullYear()}`;
+            }
+            
+            const dayNames = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+            dayNames.forEach(dayName => {
+                const dayHeader = document.createElement('div');
+                dayHeader.className = 'calendar-day-header';
+                dayHeader.textContent = dayName;
+                calendarView.appendChild(dayHeader);
+            });
+            
+            const firstDay = new Date(currentCalendarDate.getFullYear(), currentCalendarDate.getMonth(), 1);
+            const lastDay = new Date(currentCalendarDate.getFullYear(), currentCalendarDate.getMonth() + 1, 0);
+            const today = new Date().toISOString().split('T')[0];
+            const settings = vetDB.getSettings();
+            
+            for (let i = 0; i < firstDay.getDay(); i++) {
+                const emptyDay = document.createElement('div');
+                emptyDay.className = 'calendar-day';
+                calendarView.appendChild(emptyDay);
+            }
+            
+            for (let day = 1; day <= lastDay.getDate(); day++) {
+                const dateStr = `${currentCalendarDate.getFullYear()}-${(currentCalendarDate.getMonth() + 1).toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
+                const dayAppointments = vetDB.getDailyAppointments(dateStr);
+                
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                
+                const dayNumber = document.createElement('div');
+                dayNumber.className = 'day-number';
+                dayNumber.textContent = day;
+                dayElement.appendChild(dayNumber);
+                
+                const dayInfo = document.createElement('div');
+                dayInfo.className = 'day-info';
+                
+                if (dateStr < today) {
+                    dayElement.classList.add('past');
+                    dayInfo.textContent = 'Pasado';
+                } else if (settings.blockedDays.includes(dateStr)) {
+                    dayElement.classList.add('blocked');
+                    dayInfo.textContent = 'Sin atención';
+                } else if (dayAppointments.length >= (settings.specificLimits[dateStr] || settings.dailyLimit)) {
+                    dayElement.classList.add('full');
+                    dayInfo.textContent = 'Sin cupos';
+                } else {
+                    dayElement.classList.add('available');
+                    const availableSlots = (settings.specificLimits[dateStr] || settings.dailyLimit) - dayAppointments.length;
+                    dayInfo.textContent = `${availableSlots} cupo${availableSlots !== 1 ? 's' : ''}`;
+                }
+                
+                dayElement.appendChild(dayInfo);
+                calendarView.appendChild(dayElement);
+            }
+        }
+        
+        function updateClientDashboard() {
+            if (currentUser.type !== 'client') return;
+            
+            const userPets = vetDB.getPetsByOwner(currentUser.username);
+            document.getElementById('client-total-pets').textContent = userPets.length;
+            
+            const currentMonth = new Date().getMonth() + 1;
+            const currentYear = new Date().getFullYear();
+            const monthlyAppointments = vetDB.getMonthlyAppointments(currentYear, currentMonth)
+                .filter(apt => apt.owner === currentUser.username);
+            document.getElementById('client-monthly-appointments').textContent = monthlyAppointments.length;
+            
+            const pendingAppointments = vetDB.getAppointmentsByOwner(currentUser.username)
+                .filter(apt => apt.status === 'programada' && new Date(apt.date) >= new Date());
+            document.getElementById('client-pending-appointments').textContent = pendingAppointments.length;
+            
+            const clientAppointments = vetDB.getAppointmentsByOwner(currentUser.username)
+                .filter(apt => apt.status === 'completada')
+                .sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            if (clientAppointments.length > 0) {
+                const lastVisit = clientAppointments[0];
+                const date = new Date(lastVisit.date);
+                document.getElementById('client-last-visit').textContent = 
+                    `${date.getDate().toString().padStart(2, '0')}/${(date.getMonth() + 1).toString().padStart(2, '0')}`;
+            } else {
+                document.getElementById('client-last-visit').textContent = '-';
+            }
+            
+            renderClientNextAppointments();
+            renderClientReminders();
+        }
+        
+        function renderClientNextAppointments() {
+            const container = document.getElementById('client-next-appointments');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            const nextAppointments = vetDB.getAppointmentsByOwner(currentUser.username)
+                .filter(apt => apt.status === 'programada' && new Date(apt.date) >= new Date())
+                .sort((a, b) => new Date(a.date) - new Date(b.date))
+                .slice(0, 5);
+            
+            if (nextAppointments.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="padding: 20px;">
+                        <div>📅</div>
+                        <p>No tienes citas programadas</p>
+                        <p><a href="#" onclick="switchTab('appointment')" style="color: var(--primary); text-decoration: underline;">Agendar una cita ahora</a></p>
+                    </div>
+                `;
+                return;
+            }
+            
+            nextAppointments.forEach(appointment => {
+                const pet = vetDB.getPet(appointment.petId);
+                const appointmentCard = document.createElement('div');
+                appointmentCard.className = 'appointment-card';
+                appointmentCard.style.marginBottom = '10px';
+                appointmentCard.innerHTML = `
+                    <h4>${appointment.petName}</h4>
+                    <p><strong>Fecha:</strong> ${appointment.date} a las ${appointment.time}</p>
+                    <p><strong>Motivo:</strong> ${appointment.reason}</p>
+                    ${pet ? `<p><strong>Tipo:</strong> ${pet.type}</p>` : ''}
+                    <div class="status-badge status-programada">PROGRAMADA</div>
+                `;
+                container.appendChild(appointmentCard);
+            });
+        }
+        
+        function renderClientReminders() {
+            const container = document.getElementById('client-reminders');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            const userPets = vetDB.getPetsByOwner(currentUser.username);
+            
+            if (userPets.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="padding: 20px;">
+                        <div>🐾</div>
+                        <p>Agrega tu primera mascota para empezar</p>
+                        <p><a href="#" onclick="switchTab('pets')" style="color: var(--primary); text-decoration: underline;">Agregar mascota ahora</a></p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const reminders = [];
+            const today = new Date();
+            const threeDaysFromNow = new Date();
+            threeDaysFromNow.setDate(today.getDate() + 3);
+            
+            const upcomingAppointments = vetDB.getAppointmentsByOwner(currentUser.username)
+                .filter(apt => {
+                    const aptDate = new Date(apt.date);
+                    return apt.status === 'programada' &&
+                           aptDate >= today && 
+                           aptDate <= threeDaysFromNow;
+                });
+            
+            upcomingAppointments.forEach(apt => {
+                const aptDate = new Date(apt.date);
+                const daysUntil = Math.ceil((aptDate - today) / (1000 * 60 * 60 * 24));
+                reminders.push({
+                    type: 'cita próxima',
+                    pet: apt.petName,
+                    message: `Cita programada para ${apt.petName} en ${daysUntil} día(s)`,
+                    priority: 'alta',
+                    date: apt.date
+                });
+            });
+            
+            userPets.forEach(pet => {
+                const petVaccinations = vetDB.getVaccinationsByPet(pet.id);
+                petVaccinations.forEach(vaccination => {
+                    if (vaccination.nextDueDate) {
+                        const dueDate = new Date(vaccination.nextDueDate);
+                        const daysUntilDue = Math.ceil((dueDate - today) / (1000 * 60 * 60 * 24));
+                        
+                        if (daysUntilDue <= 30 && daysUntilDue >= 0) {
+                            reminders.push({
+                                type: 'vacunación',
+                                pet: pet.name,
+                                message: `${vaccination.vaccineName} vence en ${daysUntilDue} día(s)`,
+                                priority: daysUntilDue <= 7 ? 'alta' : 'media',
+                                date: vaccination.nextDueDate
+                            });
+                        } else if (daysUntilDue < 0) {
+                            reminders.push({
+                                type: 'vacunación',
+                                pet: pet.name,
+                                message: `${vaccination.vaccineName} está vencida`,
+                                priority: 'alta',
+                                date: vaccination.nextDueDate
+                            });
+                        }
+                    }
+                });
+            });
+            
+            if (reminders.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="padding: 20px;">
+                        <div>✅</div>
+                        <p>No hay recordatorios pendientes</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            reminders.sort((a, b) => {
+                const priorityOrder = { alta: 1, media: 2, baja: 3 };
+                if (priorityOrder[a.priority] !== priorityOrder[b.priority]) {
+                    return priorityOrder[a.priority] - priorityOrder[b.priority];
+                }
+                return new Date(a.date || '9999-12-31') - new Date(b.date || '9999-12-31');
+            });
+            
+            reminders.slice(0, 5).forEach(reminder => {
+                const reminderCard = document.createElement('div');
+                reminderCard.className = `reminder-card ${reminder.priority}`;
+                
+                let priorityIcon = '';
+                if (reminder.priority === 'alta') priorityIcon = '🔴';
+                else if (reminder.priority === 'media') priorityIcon = '🟡';
+                else priorityIcon = '🟢';
+                
+                reminderCard.innerHTML = `
+                    <div class="reminder-type">${priorityIcon} ${reminder.type.toUpperCase()}</div>
+                    <div class="reminder-pet">Mascota: ${reminder.pet}</div>
+                    <div class="reminder-message">${reminder.message}</div>
+                `;
+                container.appendChild(reminderCard);
+            });
+            
+            if (reminders.length > 5) {
+                const moreCard = document.createElement('div');
+                moreCard.className = 'reminder-card';
+                moreCard.innerHTML = `
+                    <div class="reminder-message" style="text-align: center;">
+                        <strong>+${reminders.length - 5} recordatorios más</strong>
+                    </div>
+                `;
+                container.appendChild(moreCard);
+            }
+        }
+        
+        function renderAdminAppointments() {
+            const appointmentList = document.getElementById('admin-appointment-list');
+            if (!appointmentList) return;
+            
+            appointmentList.innerHTML = '';
+            
+            const filterDate = document.getElementById('filter-date')?.value || '';
+            const filterStatus = document.getElementById('filter-status')?.value || '';
+            const filterPetId = document.getElementById('filter-pet')?.value || '';
+            
+            let filteredAppointments = vetDB.getAppointments();
+            
+            if (filterDate) {
+                filteredAppointments = filteredAppointments.filter(apt => apt.date === filterDate);
+            }
+            
+            if (filterStatus) {
+                filteredAppointments = filteredAppointments.filter(apt => apt.status === filterStatus);
+            }
+            
+            if (filterPetId) {
+                filteredAppointments = filteredAppointments.filter(apt => apt.petId == filterPetId);
+            }
+            
+            filteredAppointments.sort((a, b) => {
+                const dateCompare = a.date.localeCompare(b.date);
+                if (dateCompare !== 0) return dateCompare;
+                return a.time.localeCompare(b.time);
+            });
+            
+            if (filteredAppointments.length === 0) {
+                appointmentList.innerHTML = `
+                    <div class="empty-state">
+                        <div>📅</div>
+                        <h3>No hay citas que coincidan con los filtros</h3>
+                        <p>Intenta cambiar los criterios de búsqueda</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            filteredAppointments.forEach(appointment => {
+                const pet = vetDB.getPet(appointment.petId);
+                const owner = vetDB.getUser(appointment.owner);
+                
+                const appointmentCard = document.createElement('div');
+                appointmentCard.className = 'appointment-card';
+                appointmentCard.innerHTML = `
+                    <h3>Cita #${appointment.id.toString().slice(-6)}</h3>
+                    <div class="status-badge status-${appointment.status}">${appointment.status.toUpperCase()}</div>
+                    <p><strong>Fecha:</strong> ${appointment.date} a las ${appointment.time}</p>
+                    <p><strong>Mascota:</strong> ${appointment.petName} (${pet?.type || 'Desconocido'})</p>
+                    <p><strong>Dueño:</strong> ${owner?.name || appointment.owner}</p>
+                    <p><strong>Motivo:</strong> ${appointment.reason}</p>
+                    <p><strong>Costo:</strong> $${appointment.cost ? appointment.cost.toFixed(2) : '0.00'}</p>
+                    <div class="appointment-actions" id="actions-${appointment.id}">
+                        ${appointment.status === 'programada' ? `
+                            <button class="btn btn-success btn-sm" onclick="completeAppointment(${appointment.id})">Marcar como Completada</button>
+                            <button class="btn btn-warning btn-sm" onclick="cancelAppointment(${appointment.id})">Cancelar Cita</button>
+                        ` : ''}
+                        ${appointment.status === 'completada' ? `
+                            <button class="btn btn-secondary btn-sm" onclick="reopenAppointment(${appointment.id})">Reabrir Cita</button>
+                        ` : ''}
+                        <button class="btn btn-sm" onclick="sendAppointmentReminderManual(${appointment.id})">Enviar Recordatorio</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteAppointment(${appointment.id})">Eliminar</button>
+                    </div>
+                `;
+                appointmentList.appendChild(appointmentCard);
+            });
+        }
+        
+        function completeAppointment(appointmentId) {
+            const appointment = vetDB.getAppointment(appointmentId);
+            if (appointment) {
+                appointment.status = 'completada';
+                vetDB.saveAppointment(appointment);
+                renderAdminAppointments();
+                updateDashboard();
+                showToast('Cita marcada como completada', 'success');
+                
+                if (currentUser.type === 'client' && currentUser.username === appointment.owner) {
+                    updateClientDashboard();
+                }
+            }
+        }
+        
+        function cancelAppointment(appointmentId) {
+            const appointment = vetDB.getAppointment(appointmentId);
+            if (appointment) {
+                appointment.status = 'cancelada';
+                vetDB.saveAppointment(appointment);
+                renderAdminAppointments();
+                updateDashboard();
+                showToast('Cita cancelada', 'warning');
+                
+                if (currentUser.type === 'client' && currentUser.username === appointment.owner) {
+                    updateClientDashboard();
+                }
+            }
+        }
+        
+        function reopenAppointment(appointmentId) {
+            const appointment = vetDB.getAppointment(appointmentId);
+            if (appointment) {
+                appointment.status = 'programada';
+                vetDB.saveAppointment(appointment);
+                renderAdminAppointments();
+                updateDashboard();
+                showToast('Cita reabierta', 'success');
+                
+                if (currentUser.type === 'client' && currentUser.username === appointment.owner) {
+                    updateClientDashboard();
+                }
+            }
+        }
+        
+        function deleteAppointment(appointmentId) {
+            if (confirm('¿Está seguro de eliminar esta cita? Esta acción no se puede deshacer.')) {
+                vetDB.deleteAppointment(appointmentId);
+                renderAdminAppointments();
+                updateDashboard();
+                showToast('Cita eliminada', 'error');
+            }
+        }
+        
+        function sendAppointmentReminderManual(appointmentId) {
+            const appointment = vetDB.getAppointment(appointmentId);
+            if (appointment) {
+                const owner = vetDB.getUser(appointment.owner);
+                if (owner) {
+                    sendAppointmentReminder(appointment, owner);
+                    showToast('Recordatorio enviado al cliente', 'success');
+                }
+            }
+        }
+        
+        function clearFilters() {
+            const filterDate = document.getElementById('filter-date');
+            const filterStatus = document.getElementById('filter-status');
+            const filterPet = document.getElementById('filter-pet');
+            
+            if (filterDate) filterDate.value = '';
+            if (filterStatus) filterStatus.value = '';
+            if (filterPet) filterPet.value = '';
+            
+            renderAdminAppointments();
+        }
+        
+        function showTodayAppointments() {
+            const today = new Date().toISOString().split('T')[0];
+            const filterDate = document.getElementById('filter-date');
+            if (filterDate) {
+                filterDate.value = today;
+            }
+            renderAdminAppointments();
+        }
+        
+        function renderClientsList() {
+            const clientsList = document.getElementById('clients-list');
+            if (!clientsList) return;
+            
+            clientsList.innerHTML = '';
+            
+            const clientUsers = Object.values(vetDB.getUsers()).filter(user => user.type === 'client');
+            
+            if (clientUsers.length === 0) {
+                clientsList.innerHTML = '<p>No hay clientes registrados.</p>';
+                return;
+            }
+            
+            clientUsers.forEach(user => {
+                const clientCard = document.createElement('div');
+                clientCard.className = 'pet-card';
+                clientCard.innerHTML = `
+                    <h3>${user.name}</h3>
+                    <p><strong>Usuario:</strong> ${user.username}</p>
+                    <p><strong>Email:</strong> ${user.email}</p>
+                    <p><strong>Cédula:</strong> ${user.cedula || 'No registrada'}</p>
+                    <p><strong>Teléfono:</strong> ${user.phone || 'No proporcionado'}</p>
+                    <p><strong>Dirección:</strong> ${user.address || 'No registrada'}</p>
+                `;
+                clientsList.appendChild(clientCard);
+            });
+        }
+        
+        function updateFilterPets() {
+            const filterPetSelect = document.getElementById('filter-pet');
+            if (!filterPetSelect) return;
+            
+            filterPetSelect.innerHTML = '<option value="">Todas las mascotas</option>';
+            
+            vetDB.getPets().forEach(pet => {
+                const option = document.createElement('option');
+                option.value = pet.id;
+                option.textContent = `${pet.name} (${pet.type}) - ${pet.owner}`;
+                filterPetSelect.appendChild(option);
+            });
+        }
+        
+        function renderClientMedicalHistory() {
+            const historyContainer = document.getElementById('medical-history');
+            if (!historyContainer) return;
+            
+            const petId = document.getElementById('history-pet-select')?.value;
+            
+            if (!petId) {
+                historyContainer.innerHTML = '<p>Seleccione una mascota para ver su historial médico</p>';
+                return;
+            }
+            
+            const petRecords = vetDB.getMedicalRecords()
+                .filter(record => record.petId == petId)
+                .sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            if (petRecords.length === 0) {
+                historyContainer.innerHTML = '<p>No hay registros médicos para esta mascota</p>';
+                return;
+            }
+            
+            historyContainer.innerHTML = '';
+            petRecords.forEach(record => {
+                const recordElement = document.createElement('div');
+                recordElement.className = 'history-item';
+                recordElement.innerHTML = `
+                    <div class="date">${record.date}</div>
+                    <div class="vet">Veterinario: ${record.vet}</div>
+                    <p><strong>Diagnóstico:</strong> ${record.diagnosis}</p>
+                    <p><strong>Tratamiento:</strong> ${record.treatment}</p>
+                    ${record.notes ? `<p><strong>Notas:</strong> ${record.notes}</p>` : ''}
+                    ${record.cost ? `<p><strong>Costo Total:</strong> $${record.cost.toFixed(2)}</p>` : ''}
+                `;
+                historyContainer.appendChild(recordElement);
+            });
+        }
+        
+        function updateDashboard() {
+            const pets = vetDB.getPets();
+            document.getElementById('total-pets').textContent = pets.length;
+            
+            const today = new Date().toISOString().split('T')[0];
+            const todayAppointments = vetDB.getDailyAppointments(today);
+            document.getElementById('daily-appointments').textContent = todayAppointments.length;
+            
+            const currentMonth = new Date().getMonth() + 1;
+            const currentYear = new Date().getFullYear();
+            const monthlyAppointments = vetDB.getMonthlyAppointments(currentYear, currentMonth);
+            document.getElementById('monthly-appointments').textContent = monthlyAppointments.length;
+            
+            const cancelledAppointments = vetDB.getAppointments().filter(apt => apt.status === 'cancelada');
+            document.getElementById('cancelled-appointments').textContent = cancelledAppointments.length;
+            
+            renderAppointmentsChart();
+        }
+        
+        function renderAppointmentsChart() {
+            const chart = document.getElementById('appointments-chart');
+            if (!chart) return;
+            
+            chart.innerHTML = '';
+            
+            const months = [];
+            const counts = [];
+            
+            for (let i = 5; i >= 0; i--) {
+                const date = new Date();
+                date.setMonth(date.getMonth() - i);
+                const monthYear = `${date.getMonth() + 1}/${date.getFullYear()}`;
+                months.push(monthYear);
+                
+                const monthAppointments = vetDB.getMonthlyAppointments(date.getFullYear(), date.getMonth() + 1);
+                counts.push(monthAppointments.length);
+            }
+            
+            const maxCount = Math.max(...counts, 1);
+            
+            counts.forEach((count, index) => {
+                const bar = document.createElement('div');
+                bar.className = 'chart-bar';
+                bar.style.height = `${(count / maxCount) * 100}%`;
+                
+                const label = document.createElement('div');
+                label.className = 'chart-bar-label';
+                label.textContent = months[index];
+                
+                bar.appendChild(label);
+                chart.appendChild(bar);
+            });
+        }
+        
+        function updateDailyLimit() {
+            const newLimit = document.getElementById('daily-limit')?.value;
+            if (newLimit && newLimit > 0) {
+                const settings = vetDB.getSettings();
+                settings.dailyLimit = parseInt(newLimit);
+                vetDB.updateSettings(settings);
+                showToast('Límite diario actualizado', 'success');
+            } else {
+                alert('Por favor ingrese un límite válido');
+            }
+        }
+        
+        function setSpecificLimit() {
+            const date = document.getElementById('specific-date')?.value;
+            const limit = document.getElementById('specific-limit')?.value;
+            
+            if (!date || !limit) {
+                alert('Por favor complete todos los campos');
+                return;
+            }
+            
+            const settings = vetDB.getSettings();
+            settings.specificLimits[date] = parseInt(limit);
+            vetDB.updateSettings(settings);
+            
+            showToast(`Límite para ${date} establecido en ${limit}`, 'success');
+            document.getElementById('specific-date').value = '';
+            document.getElementById('specific-limit').value = '';
+        }
+        
+        function blockDay() {
+            const date = document.getElementById('block-date')?.value;
+            
+            if (!date) {
+                alert('Por favor seleccione una fecha');
+                return;
+            }
+            
+            const settings = vetDB.getSettings();
+            if (!settings.blockedDays.includes(date)) {
+                settings.blockedDays.push(date);
+                vetDB.updateSettings(settings);
+                showToast(`Día ${date} bloqueado`, 'success');
+                document.getElementById('block-date').value = '';
+            } else {
+                showToast('Esta fecha ya está bloqueada', 'warning');
+            }
+        }
+        
+        function unblockDay() {
+            const date = document.getElementById('unblock-date')?.value;
+            
+            if (!date) {
+                alert('Por favor seleccione una fecha');
+                return;
+            }
+            
+            const settings = vetDB.getSettings();
+            const index = settings.blockedDays.indexOf(date);
+            if (index !== -1) {
+                settings.blockedDays.splice(index, 1);
+                vetDB.updateSettings(settings);
+                showToast(`Día ${date} desbloqueado`, 'success');
+                document.getElementById('unblock-date').value = '';
+            } else {
+                showToast('Esta fecha no está bloqueada', 'warning');
+            }
+        }
+        
+        function addMedicalRecord() {
+            const petId = document.getElementById('admin-pet-select')?.value;
+            const date = document.getElementById('record-date')?.value;
+            const vet = document.getElementById('record-vet')?.value;
+            const diagnosis = document.getElementById('record-diagnosis')?.value;
+            const treatment = document.getElementById('record-treatment')?.value;
+            const notes = document.getElementById('record-notes')?.value;
+            const cost = document.getElementById('record-cost')?.value;
+            
+            if (!petId || !date || !vet || !diagnosis) {
+                alert('Por favor complete los campos obligatorios');
+                return;
+            }
+            
+            const pet = vetDB.getPet(parseInt(petId));
+            
+            const newRecord = {
+                id: Date.now(),
+                petId: parseInt(petId),
+                petName: pet.name,
+                date,
+                vet,
+                diagnosis,
+                treatment,
+                notes,
+                cost: cost ? parseFloat(cost) : 0,
+                createdAt: new Date().toISOString()
+            };
+            
+            vetDB.saveMedicalRecord(newRecord);
+            
+            const appointment = vetDB.getAppointments().find(apt => 
+                apt.petId == petId && 
+                apt.date === date &&
+                apt.status === 'completada'
+            );
+            
+            if (appointment && cost) {
+                appointment.cost = parseFloat(cost);
+                vetDB.saveAppointment(appointment);
+            }
+            
+            showToast('Registro médico agregado exitosamente', 'success');
+            
+            document.getElementById('record-date').value = '';
+            document.getElementById('record-vet').value = '';
+            document.getElementById('record-diagnosis').value = '';
+            document.getElementById('record-treatment').value = '';
+            document.getElementById('record-notes').value = '';
+            document.getElementById('record-cost').value = '';
+            
+            renderMedicalHistory();
+        }
+        
+        function renderMedicalHistory() {
+            const historyContainer = document.getElementById('admin-medical-history');
+            if (!historyContainer) return;
+            
+            const petId = document.getElementById('admin-pet-select')?.value;
+            
+            if (!petId) {
+                historyContainer.innerHTML = '<p>Seleccione una mascota para ver su historial médico</p>';
+                return;
+            }
+            
+            const petRecords = vetDB.getMedicalRecords()
+                .filter(record => record.petId == petId)
+                .sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            if (petRecords.length === 0) {
+                historyContainer.innerHTML = '<p>No hay registros médicos para esta mascota</p>';
+                return;
+            }
+            
+            historyContainer.innerHTML = '';
+            petRecords.forEach(record => {
+                const recordElement = document.createElement('div');
+                recordElement.className = 'history-item';
+                recordElement.innerHTML = `
+                    <div class="date">${record.date}</div>
+                    <div class="vet">Veterinario: ${record.vet}</div>
+                    <p><strong>Diagnóstico:</strong> ${record.diagnosis}</p>
+                    <p><strong>Tratamiento:</strong> ${record.treatment}</p>
+                    ${record.notes ? `<p><strong>Notas:</strong> ${record.notes}</p>` : ''}
+                    ${record.cost ? `<p><strong>Costo Total:</strong> $${record.cost.toFixed(2)}</p>` : ''}
+                `;
+                historyContainer.appendChild(recordElement);
+            });
+        }
+        
+        function exportToPDF() {
+            const petId = document.getElementById('admin-pet-select')?.value;
+            
+            if (!petId) {
+                alert('Por favor seleccione una mascota');
+                return;
+            }
+            
+            showToast('Funcionalidad de exportación a PDF simulada', 'info');
+        }
+        
+        function addService() {
+            const petId = document.getElementById('billing-pet-select')?.value;
+            const description = document.getElementById('service-description')?.value;
+            const cost = document.getElementById('service-cost')?.value;
+            
+            if (!petId || !description || !cost) {
+                alert('Por favor complete todos los campos');
+                return;
+            }
+            
+            const newService = {
+                id: Date.now(),
+                petId: parseInt(petId),
+                description,
+                cost: parseFloat(cost),
+                date: new Date().toISOString().split('T')[0],
+                paid: false,
+                createdAt: new Date().toISOString()
+            };
+            
+            vetDB.saveService(newService);
+            
+            document.getElementById('service-description').value = '';
+            document.getElementById('service-cost').value = '';
+            
+            renderServiceList();
+            updateTotal();
+        }
+        
+        function renderServiceList() {
+            const serviceList = document.getElementById('service-list');
+            if (!serviceList) return;
+            
+            const petId = document.getElementById('billing-pet-select')?.value;
+            
+            if (!petId) {
+                serviceList.innerHTML = '<p>Seleccione una mascota para ver los servicios</p>';
+                return;
+            }
+            
+            const petServices = vetDB.getServicesByPet(parseInt(petId))
+                .filter(service => !service.paid);
+            
+            if (petServices.length === 0) {
+                serviceList.innerHTML = '<p>No hay servicios pendientes de pago</p>';
+                return;
+            }
+            
+            serviceList.innerHTML = '';
+            petServices.forEach(service => {
+                const serviceElement = document.createElement('div');
+                serviceElement.className = 'service-item';
+                serviceElement.innerHTML = `
+                    <span>${service.description}</span>
+                    <span>$${service.cost.toFixed(2)}</span>
+                `;
+                serviceList.appendChild(serviceElement);
+            });
+        }
+        
+        function updateTotal() {
+            const totalElement = document.getElementById('total-amount');
+            if (!totalElement) return;
+            
+            const petId = document.getElementById('billing-pet-select')?.value;
+            
+            if (!petId) {
+                totalElement.textContent = 'Total: $0.00';
+                return;
+            }
+            
+            const petServices = vetDB.getServicesByPet(parseInt(petId))
+                .filter(service => !service.paid);
+            const total = petServices.reduce((sum, service) => sum + service.cost, 0);
+            
+            totalElement.textContent = `Total: $${total.toFixed(2)}`;
+        }
+        
+        function updateBillingClientInfo() {
+            const billingClientInfo = document.getElementById('billing-client-info');
+            if (!billingClientInfo) return;
+            
+            const petId = document.getElementById('billing-pet-select')?.value;
+            
+            if (!petId) {
+                billingClientInfo.style.display = 'none';
+                return;
+            }
+            
+            const pet = vetDB.getPet(parseInt(petId));
+            if (!pet) {
+                billingClientInfo.style.display = 'none';
+                return;
+            }
+            
+            const owner = vetDB.getUser(pet.owner);
+            if (!owner) {
+                billingClientInfo.style.display = 'none';
+                return;
+            }
+            
+            billingClientInfo.innerHTML = `
+                <h4>Información del Cliente para Facturación</h4>
+                <p><strong>Nombre:</strong> ${owner.name}</p>
+                <p><strong>Cédula:</strong> ${owner.cedula || 'No registrada'}</p>
+                <p><strong>Email:</strong> ${owner.email}</p>
+                <p><strong>Teléfono:</strong> ${owner.phone || 'No registrado'}</p>
+                <p><strong>Dirección:</strong> ${owner.address || 'No registrada'}</p>
+            `;
+            billingClientInfo.style.display = 'block';
+        }
+        
+        function showChangeClientModal() {
+            const modal = document.getElementById('change-client-modal');
+            if (!modal) return;
+            
+            const selectClient = document.getElementById('select-client');
+            selectClient.innerHTML = '<option value="">-- Seleccione un cliente --</option>';
+            
+            const clientUsers = Object.values(vetDB.getUsers()).filter(user => user.type === 'client');
+            clientUsers.forEach(user => {
+                const option = document.createElement('option');
+                option.value = user.username;
+                option.textContent = `${user.name} (${user.cedula || 'Sin cédula'})`;
+                selectClient.appendChild(option);
+            });
+            
+            modal.classList.remove('hidden');
+        }
+        
+        function showEditAddressModal() {
+            const modal = document.getElementById('edit-address-modal');
+            if (!modal) return;
+            
+            const petId = document.getElementById('billing-pet-select')?.value;
+            if (!petId) {
+                alert('Primero seleccione una mascota');
+                return;
+            }
+            
+            const pet = vetDB.getPet(parseInt(petId));
+            if (!pet) return;
+            
+            const owner = vetDB.getUser(pet.owner);
+            if (!owner) return;
+            
+            document.getElementById('edit-address').value = owner.address || '';
+            modal.classList.remove('hidden');
+        }
+        
+        function generateInvoice() {
+            const petId = document.getElementById('billing-pet-select')?.value;
+            
+            if (!petId) {
+                alert('Por favor seleccione una mascota');
+                return;
+            }
+            
+            const petServices = vetDB.getServicesByPet(parseInt(petId))
+                .filter(service => !service.paid);
+            
+            if (petServices.length === 0) {
+                alert('No hay servicios pendientes de pago');
+                return;
+            }
+            
+            const total = petServices.reduce((sum, service) => sum + service.cost, 0);
+            const pet = vetDB.getPet(parseInt(petId));
+            const owner = vetDB.getUser(pet.owner);
+            
+            const invoice = {
+                id: Date.now(),
+                petId: parseInt(petId),
+                owner: owner.username,
+                date: new Date().toISOString().split('T')[0],
+                services: [...petServices],
+                total: total,
+                tax: 0,
+                grandTotal: total
+            };
+            
+            showInvoiceModal(invoice, pet, owner);
+        }
+        
+        function showInvoiceModal(invoice, pet, owner) {
+            const modal = document.getElementById('invoice-modal');
+            const content = document.getElementById('invoice-content');
+            
+            if (!modal || !content) return;
+            
+            const invoiceDate = new Date(invoice.date);
+            const formattedDate = `${invoiceDate.getDate().toString().padStart(2, '0')}/${(invoiceDate.getMonth() + 1).toString().padStart(2, '0')}/${invoiceDate.getFullYear()}`;
+            
+            content.innerHTML = `
+                <div class="invoice-header">
+                    <div class="invoice-info">
+                        <h2>FACTURA ELECTRÓNICA</h2>
+                        <p><strong>Número:</strong> FAC-${invoice.id.toString().slice(-8)}</p>
+                        <p><strong>Fecha:</strong> ${formattedDate}</p>
+                        <p><strong>RUC:</strong> 0999999999001</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <h3>ProVetCare Ecuador</h3>
+                        <p>Clínica Veterinaria</p>
+                        <p>Av. Amazonas N45-12 y Av. 6 de Diciembre</p>
+                        <p>Quito - Ecuador</p>
+                        <p>Tel: 02-2222222</p>
+                        <p>Email: info@provetcare-ec.com</p>
+                    </div>
+                </div>
+                
+                <div class="invoice-client">
+                    <h4>INFORMACIÓN DEL CLIENTE</h4>
+                    <p><strong>Nombre:</strong> ${owner.name}</p>
+                    <p><strong>Cédula:</strong> ${owner.cedula || 'No registrada'}</p>
+                    <p><strong>Dirección:</strong> ${owner.address || 'No registrada'}</p>
+                    <p><strong>Teléfono:</strong> ${owner.phone || 'No registrado'}</p>
+                    <p><strong>Email:</strong> ${owner.email}</p>
+                    <p><strong>Mascota:</strong> ${pet.name} (${pet.type})</p>
+                </div>
+                
+                <table class="invoice-table">
+                    <thead>
+                        <tr>
+                            <th>Descripción</th>
+                            <th>Cantidad</th>
+                            <th>Valor Unitario</th>
+                            <th>Valor Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${invoice.services.map(service => `
+                            <tr>
+                                <td>${service.description}</td>
+                                <td>1</td>
+                                <td>$${service.cost.toFixed(2)}</td>
+                                <td>$${service.cost.toFixed(2)}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+                
+                <div class="invoice-total">
+                    <p><strong>Subtotal:</strong> $${invoice.total.toFixed(2)}</p>
+                    <p><strong>IVA (0%):</strong> $${invoice.tax.toFixed(2)}</p>
+                    <p><strong>TOTAL A PAGAR:</strong> $${invoice.grandTotal.toFixed(2)}</p>
+                </div>
+                
+                <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd;">
+                    <p><strong>Forma de pago:</strong> Efectivo</p>
+                    <p><strong>Condiciones:</strong> Los servicios veterinarios en Ecuador están exentos de IVA según Art. 64 de la Ley de Régimen Tributario Interno.</p>
+                    <p style="font-size: 12px; color: #666; margin-top: 20px;">
+                        Esta es una factura electrónica generada por el sistema ProVetCare Ecuador.
+                        Conserve este documento para sus registros.
+                    </p>
+                </div>
+            `;
+            
+            document.getElementById('send-invoice-email').onclick = function() {
+                sendInvoiceByEmail(invoice, pet, owner);
+            };
+            
+            document.getElementById('print-invoice').onclick = function() {
+                window.print();
+            };
+            
+            document.getElementById('close-invoice').onclick = function() {
+                modal.classList.add('hidden');
+            };
+            
+            document.getElementById('close-invoice-modal').onclick = function() {
+                modal.classList.add('hidden');
+            };
+            
+            modal.classList.remove('hidden');
+        }
+        
+        function sendInvoiceByEmail(invoice, pet, owner) {
+            alert(`Factura enviada por correo a: ${owner.email}\n\nSe ha enviado la factura FAC-${invoice.id.toString().slice(-8)} por un valor de $${invoice.grandTotal.toFixed(2)}`);
+            
+            invoice.services.forEach(service => {
+                const services = vetDB.getServices();
+                const serviceIndex = services.findIndex(s => s.id === service.id);
+                if (serviceIndex !== -1) {
+                    services[serviceIndex].paid = true;
+                    vetDB.saveService(services[serviceIndex]);
+                }
+            });
+            
+            const newPayment = {
+                id: Date.now(),
+                invoiceId: invoice.id,
+                petId: invoice.petId,
+                amount: invoice.grandTotal,
+                date: invoice.date,
+                method: 'factura electrónica',
+                createdAt: new Date().toISOString()
+            };
+            
+            vetDB.savePayment(newPayment);
+            
+            renderServiceList();
+            updateTotal();
+            renderPaymentHistory();
+            
+            document.getElementById('invoice-modal').classList.add('hidden');
+        }
+        
+        function renderPaymentHistory() {
+            const paymentHistory = document.getElementById('payment-history');
+            if (!paymentHistory) return;
+            
+            const petId = document.getElementById('billing-pet-select')?.value;
+            
+            if (!petId) {
+                paymentHistory.innerHTML = '<p>Seleccione una mascota para ver el historial de facturas</p>';
+                return;
+            }
+            
+            const petPayments = vetDB.getPayments()
+                .filter(payment => payment.petId == petId)
+                .sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            if (petPayments.length === 0) {
+                paymentHistory.innerHTML = '<p>No hay historial de facturas para esta mascota</p>';
+                return;
+            }
+            
+            paymentHistory.innerHTML = '';
+            petPayments.forEach(payment => {
+                const paymentElement = document.createElement('div');
+                paymentElement.className = 'history-item';
+                paymentElement.innerHTML = `
+                    <div class="date">${payment.date}</div>
+                    <p><strong>Factura #:</strong> FAC-${payment.invoiceId ? payment.invoiceId.toString().slice(-8) : 'N/A'}</p>
+                    <p><strong>Monto:</strong> $${payment.amount.toFixed(2)}</p>
+                    <p><strong>Método:</strong> ${payment.method || 'No especificado'}</p>
+                `;
+                paymentHistory.appendChild(paymentElement);
+            });
+        }
+        
+        function renderVaccinationList() {
+            const container = document.getElementById('vaccination-list');
+            if (!container) return;
+            
+            const petId = document.getElementById('vaccination-pet-select')?.value;
+            
+            if (!petId) {
+                container.innerHTML = '<p>Seleccione una mascota para ver su carnet de vacunación</p>';
+                return;
+            }
+            
+            const petVaccinations = vetDB.getVaccinationsByPet(parseInt(petId))
+                .sort((a, b) => new Date(a.nextDueDate) - new Date(b.nextDueDate));
+            
+            if (petVaccinations.length === 0) {
+                container.innerHTML = '<p>No hay registro de vacunaciones para esta mascota</p>';
+                return;
+            }
+            
+            container.innerHTML = '';
+            petVaccinations.forEach(vaccination => {
+                const vaccinationCard = document.createElement('div');
+                vaccinationCard.className = 'vaccination-card';
+                
+                let statusText = '';
+                let statusClass = '';
+                const today = new Date();
+                const dueDate = new Date(vaccination.nextDueDate);
+                
+                if (vaccination.dateAdministered) {
+                    statusText = 'COMPLETADA';
+                    statusClass = 'status-completada';
+                } else if (dueDate < today) {
+                    statusText = 'VENCIDA';
+                    statusClass = 'status-vencida';
+                } else {
+                    statusText = 'PENDIENTE';
+                    statusClass = 'status-pendiente';
+                }
+                
+                vaccinationCard.innerHTML = `
+                    <div class="vaccination-type">${vaccination.vaccineName}</div>
+                    ${vaccination.dateAdministered ? 
+                        `<div class="vaccination-date">Aplicada: ${vaccination.dateAdministered}</div>` : 
+                        `<div class="vaccination-date">Próxima fecha: ${vaccination.nextDueDate}</div>`
+                    }
+                    ${vaccination.lotNumber ? `<p><strong>Lote:</strong> ${vaccination.lotNumber}</p>` : ''}
+                    <div class="vaccination-status ${statusClass}">${statusText}</div>
+                `;
+                container.appendChild(vaccinationCard);
+            });
+        }
+        
+        function renderAdminVaccinationList() {
+            const container = document.getElementById('admin-vaccination-list');
+            if (!container) return;
+            
+            const petId = document.getElementById('admin-vaccination-pet-select')?.value;
+            
+            if (!petId) {
+                container.innerHTML = '<p>Seleccione una mascota para gestionar sus vacunaciones</p>';
+                return;
+            }
+            
+            const petVaccinations = vetDB.getVaccinationsByPet(parseInt(petId))
+                .sort((a, b) => new Date(a.nextDueDate) - new Date(b.nextDueDate));
+            
+            if (petVaccinations.length === 0) {
+                container.innerHTML = '<p>No hay registro de vacunaciones para esta mascota</p>';
+                return;
+            }
+            
+            container.innerHTML = '<h3>Vacunaciones Registradas</h3>';
+            petVaccinations.forEach(vaccination => {
+                const vaccinationCard = document.createElement('div');
+                vaccinationCard.className = 'vaccination-card';
+                
+                let statusText = '';
+                let statusClass = '';
+                const today = new Date();
+                const dueDate = new Date(vaccination.nextDueDate);
+                
+                if (vaccination.dateAdministered) {
+                    statusText = 'COMPLETADA';
+                    statusClass = 'status-completada';
+                } else if (dueDate < today) {
+                    statusText = 'VENCIDA';
+                    statusClass = 'status-vencida';
+                } else {
+                    statusText = 'PENDIENTE';
+                    statusClass = 'status-pendiente';
+                }
+                
+                vaccinationCard.innerHTML = `
+                    <div class="vaccination-type">${vaccination.vaccineName}</div>
+                    ${vaccination.dateAdministered ? 
+                        `<div class="vaccination-date">Aplicada: ${vaccination.dateAdministered}</div>` : 
+                        `<div class="vaccination-date">Próxima fecha: ${vaccination.nextDueDate}</div>`
+                    }
+                    ${vaccination.lotNumber ? `<p><strong>Lote:</strong> ${vaccination.lotNumber}</p>` : ''}
+                    <div class="vaccination-status ${statusClass}">${statusText}</div>
+                    ${!vaccination.dateAdministered ? 
+                        `<button class="btn btn-sm btn-success" onclick="markVaccinationAsAdministered(${vaccination.id})" style="margin-top: 10px;">Marcar como Aplicada</button>` : 
+                        ''
+                    }
+                `;
+                container.appendChild(vaccinationCard);
+            });
+        }
+        
+        function addVaccination() {
+            const petId = document.getElementById('admin-vaccination-pet-select')?.value;
+            const vaccineName = document.getElementById('vaccine-name')?.value;
+            const vaccineDate = document.getElementById('vaccine-date')?.value;
+            const duration = document.getElementById('vaccine-duration')?.value;
+            const lotNumber = document.getElementById('vaccine-lot')?.value;
+            
+            if (!petId || !vaccineName || !vaccineDate || !duration) {
+                alert('Por favor complete todos los campos obligatorios');
+                return;
+            }
+            
+            const pet = vetDB.getPet(parseInt(petId));
+            
+            const nextDueDate = new Date(vaccineDate);
+            nextDueDate.setDate(nextDueDate.getDate() + parseInt(duration));
+            
+            const newVaccination = {
+                id: Date.now(),
+                petId: parseInt(petId),
+                petName: pet.name,
+                vaccineName,
+                dateAdministered: vaccineDate,
+                nextDueDate: nextDueDate.toISOString().split('T')[0],
+                status: "completada",
+                durationDays: parseInt(duration),
+                lotNumber: lotNumber || "",
+                createdAt: new Date().toISOString()
+            };
+            
+            vetDB.saveVaccination(newVaccination);
+            
+            showToast('Vacunación registrada exitosamente', 'success');
+            
+            document.getElementById('vaccine-name').value = '';
+            document.getElementById('vaccine-date').value = '';
+            document.getElementById('vaccine-lot').value = '';
+            
+            renderAdminVaccinationList();
+        }
+        
+        function markVaccinationAsAdministered(vaccinationId) {
+            const vaccinations = vetDB.getVaccinations();
+            const vaccination = vaccinations.find(v => v.id === vaccinationId);
+            if (vaccination) {
+                const today = new Date().toISOString().split('T')[0];
+                vaccination.dateAdministered = today;
+                
+                const nextDueDate = new Date(today);
+                nextDueDate.setDate(nextDueDate.getDate() + vaccination.durationDays);
+                vaccination.nextDueDate = nextDueDate.toISOString().split('T')[0];
+                vaccination.status = "completada";
+                
+                vetDB.saveVaccination(vaccination);
+                renderAdminVaccinationList();
+                showToast('Vacunación marcada como aplicada', 'success');
+            }
+        }
+        
+        function sendAppointmentReminder(appointment, owner) {
+            console.log(`Enviando recordatorio a: ${owner.email}`);
+            console.log(`Cita para ${appointment.petName} el ${appointment.date} a las ${appointment.time}`);
+        }
+        
+        function sendAppointmentReminders() {
+            if (currentUser.type !== 'client') return;
+            
+            const userAppointments = vetDB.getAppointmentsByOwner(currentUser.username)
+                .filter(apt => apt.status === 'programada' && new Date(apt.date) >= new Date());
+            
+            if (userAppointments.length === 0) {
+                alert('No tiene citas programadas para enviar recordatorios');
+                return;
+            }
+            
+            userAppointments.forEach(appointment => {
+                sendAppointmentReminder(appointment, currentUser);
+            });
+            
+            alert(`Se han enviado recordatorios para ${userAppointments.length} cita(s) a su correo: ${currentUser.email}`);
+        }
+        
+        function sendAllAppointmentReminders() {
+            if (currentUser.type !== 'admin') return;
+            
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const tomorrowStr = tomorrow.toISOString().split('T')[0];
+            
+            const tomorrowAppointments = vetDB.getAppointments()
+                .filter(apt => apt.status === 'programada' && apt.date === tomorrowStr);
+            
+            if (tomorrowAppointments.length === 0) {
+                alert('No hay citas programadas para mañana');
+                return;
+            }
+            
+            let remindersSent = 0;
+            tomorrowAppointments.forEach(appointment => {
+                const owner = vetDB.getUser(appointment.owner);
+                if (owner && owner.email) {
+                    sendAppointmentReminder(appointment, owner);
+                    remindersSent++;
+                }
+            });
+            
+            alert(`Se han enviado ${remindersSent} recordatorio(s) para las citas de mañana`);
+        }
+        
+        function checkAppointmentReminders() {
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const tomorrowStr = tomorrow.toISOString().split('T')[0];
+            
+            const tomorrowAppointments = vetDB.getAppointments()
+                .filter(apt => apt.status === 'programada' && apt.date === tomorrowStr);
+            
+            tomorrowAppointments.forEach(appointment => {
+                const owner = vetDB.getUser(appointment.owner);
+                if (owner && owner.email) {
+                    const lastReminderKey = `reminder_${appointment.id}_${new Date().toISOString().split('T')[0]}`;
+                    if (!localStorage.getItem(lastReminderKey)) {
+                        sendAppointmentReminder(appointment, owner);
+                        localStorage.setItem(lastReminderKey, 'sent');
+                    }
+                }
+            });
+        }
+        
+        // ============================================
+        // HACER FUNCIONES DISPONIBLES GLOBALMENTE
+        // ============================================
+        
+        window.completeAppointment = completeAppointment;
+        window.cancelAppointment = cancelAppointment;
+        window.reopenAppointment = reopenAppointment;
+        window.deleteAppointment = deleteAppointment;
+        window.sendAppointmentReminderManual = sendAppointmentReminderManual;
+        window.markVaccinationAsAdministered = markVaccinationAsAdministered;
+    </script>
+</body>
+</html> 
